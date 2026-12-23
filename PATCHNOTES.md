@@ -1,5 +1,9 @@
 # Patch notes
 
+## 0.11 (23 december 2026, 22:26)
+- Tips op de lichttafel: hij stelt voor welke pad je aanzet, wanneer je wisselt, zwart trekt en klapt. De pad licht op. Uitzetten kan bij Weergave (M)
+- Thuishaven opent veel sneller
+
 ## 0.10 (23 december 2026, 22:20)
 - Nieuwe zaal: Werkspoorkathedraal Utrecht, met Soenda Indoor 2022, 2023, 2024, 2025 en 2026
 - Nieuwe zaal: SugarFactory Amsterdam, met Awakenings ADE 2025 en Drumcode ADE 2026
