@@ -1,0 +1,66 @@
+// Klokgebouw hal C (Eindhoven), naar de officiele plattegrond met maten en de riggingtekening. Draait na zalen.js.
+// Podium tegen de kopwand (podiumvak 10 x 12 op de tekening), balkon rechts en achter. Vloer 2.4 komt uit glsl-gashouder.py.
+window.AL = window.AL || {};
+{
+const T = THREE, C = AL.COL, kleur = h => { const c = new T.Color(h); return [c.r, c.g, c.b]; }, S2 = [-1, 1];
+const Z0 = -21.5, XL = -18.26, XR = 17.87, KX = 6.27, ZA = Z0 + 52.35, ZE = Z0 + 58.2; // links 11,99 + midden 12,54 + rechts 11,60 = 36,13 m; 52,35 m tot het toiletblok, 58,20 m totaal
+const KZ = [0, 1, 2, 3, 4, 5].map(k => Z0 + 6.38 + k * 7.19); KZ.push(KZ[5] + 8.99); // kolommen in de lengte: 6,38 - 5 x 7,19 - 8,99 - 1,02
+const SP = 9.84, DAK = 11.2, KB = 6.28, BH = 3.15, BX = 13.3, TB = [XL + 7.1, XL + 26.6]; // spant, dakplaat, kraanbaan, balkonhoogte, balkonrand, toiletblok (x)
+const HOK = [[21.1, 26.5], [-14.5, -8.8], [Z0, -18.8]], HX = 13.9; // sluizen onder het balkon
+const balk = (g, a, b, w, h, k, t = 0) => { const A = new T.Vector3(...a), B = new T.Vector3(...b), d = B.clone().sub(A).normalize(), s = new T.Vector3(0, 1, 0).cross(d); if (s.lengthSq() < 1e-4) s.set(1, 0, 0); s.normalize(); const u = d.clone().cross(s).normalize(); s.multiplyScalar(w / 2); u.multiplyScalar(h / 2); const q = (P, i, j) => [P.x + s.x * i + u.x * j, P.y + s.y * i + u.y * j, P.z + s.z * i + u.z * j], K = [[-1, -1], [1, -1], [1, 1], [-1, 1]]; for (let i = 0; i < 4; i++) { const m = K[i], n = K[(i + 1) % 4]; g.quad(q(A, ...m), q(A, ...n), q(B, ...n), q(B, ...m), k, t); } for (const P of [A, B]) g.quad(...K.map(v => q(P, ...v)), k, t); };
+const profiel = (g, a, b, w, h, k, t = 0) => { balk(g, a, b, .03, h - .05, k, t); for (const y of [h / 2 - .0125, .0125 - h / 2]) balk(g, [a[0], a[1] + y, a[2]], [b[0], b[1] + y, b[2]], w, .025, k, t); }; // liggend I-profiel
+const zwart = [.022, .024, .028], grijs = kleur('#3f4347'), creme = kleur('#978d79'), donker = kleur('#26282b'), geel = kleur('#b98a0c'), licht = [1.35, 1.24, 1.06], beton = kleur('#837b6c'), blik = kleur('#8b8a86');
+const blokken = (x, z, m) => (z > ZA - m && x > TB[0] - m && x < TB[1] + m) || (z < Z0 + 3.04 + m && x < XL + 8.02 + m) || (x > HX - m && HOK.some(h => z > h[0] - m && z < h[1] + m)) || (x > 15 - m && z > -1 - m && z < 14 + m);
+
+AL.ZALEN.klok = {
+  n: 'Klokgebouw', stad: 'Eindhoven', cap: 4500,
+  st: 'Lengte, breedte, kolommen, kraanbaan, balkon en spanthoogte komen van de officiële tekeningen van hal C, afwerking en dakvorm van foto\'s, de capaciteit is geschat.',
+  d: 'Hal C op Strijp-S: twee rijen zwarte stalen kolommen, gele bovenloopkranen boven de vloer en een balkon rechts en achter.',
+  x: 18.26, z0: Z0, z1: ZE, trim: 8.6, nok: SP, fx: .68, fy: .69, fz: .88, z00: Z0 + .3, fl: [7.2, 7.19, 9.5, -14], cr: .9,
+  kan: { foh: 1, laser: 1, co2: 1, vuur: 1, scherm: 1, pa: 'array', rig: 'productie' }, regie: [0, 11.2],
+  kol: [...KZ.flatMap(z => [[-KX, z, .2], [KX, z, .2]]), [13.9, Z0 + 20.6, .12], [13.9, Z0 + 27.7, .12]],
+  in: (x, z, m = .5) => x > XL + m && x < XR - m && z > Z0 + m && z < ZE - m && !blokken(x, z, m),
+  vrij: (x, z) => z > ZA - 2.5 || blokken(x, z, .8) || (x > 14.2 && z > -2 && z < 15),
+  geo(g) {
+    const vloer = kleur('#8a8371'), wq = (a, b, y0, y1, k, t = 0) => g.quad([a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]], k, t);
+    g.quad([XL, 0, ZE], [XR, 0, ZE], [XR, 0, Z0], [XL, 0, Z0], vloer, 2.4); for (const x of [-9.6, 9.4]) g.box(x, .006, 6, .1, .008, 40, [.42, .33, .06]); for (const z of [-2, 12]) for (const x of [-10.2, 10]) g.box(x, .006, z, 1.4, .01, .7, C.dark);
+    // Kopwand achter het podium (donker), linkerwand met deuren, rechterwand onder en boven het balkon, achterkant
+    wq([XL, Z0], [XR, Z0], 0, DAK, [.03, .031, .034], 14); { let P = null; for (let i = 0; i <= 130; i++) { const x = XL + 8.2 + i * (13.2 - XL - 8.2) / 130, z = Z0 + .34 + .11 * Math.sin(i * 1.5) + .03 * Math.sin(i * 3.3); if (P) g.quad([P[0], .05, P[1]], [x, .05, z], [x, 8.4, z], [P[0], 8.4, P[1]], [.016, .016, .018], 9); P = [x, z]; } g.tube([XL + 8.2, 8.45, Z0 + .34], [13.2, 8.45, Z0 + .34], .04, C.steel); } wq([XL, ZE], [XR, ZE], 0, DAK, donker, 12);
+    wq([XL, Z0], [XL, ZE], 4.4, DAK, creme, 10); wq([XR, Z0], [XR, ZE], 0, BH, creme, 10); wq([XR, Z0], [XR, ZE], BH, DAK, [.035, .037, .04], 12); for (let z = Z0 + 3.6; z < ZE; z += 7.19) { g.box(XR - .05, 7.2, z, .08, 8, .12, C.steel); } g.box(XR - .06, 6.6, (Z0 + ZE) / 2, .1, .12, 58, C.steel);
+    { // Linkerwand: dubbele zwarte vluchtdeuren, een dicht stuk en de schuifdeur van 5,55 x 4,20 m
+      const zp = px => Z0 + (1290 - px) / 22.17, D = [[1010, 1225], [20, 370]].map(([a, b]) => [zp(b), zp(a)]), sd = [zp(505), zp(378)]; wq([XL, Z0], [XL, ZE], 0, 4.4, creme, 10);
+      for (const [a, b] of D) { const n = Math.round((b - a) / 2.7); for (let i = 0; i < n; i++) { const z = a + (i + .5) * (b - a) / n; for (const s of S2) g.box(XL + .06, 1.2, z + s * .55, .06, 2.4, 1.06, zwart); g.box(XL + .12, 1.05, z, .05, .05, 1.9, C.alu); g.box(XL + .08, 2.66, z, .05, .18, .42, [.04, .8, .28], 3); g.box(XL + .1, 2.2, z + (b - a) / n / 2, .3, 4.4, .42, creme, 10); } }
+      g.box(XL + .1, 2.1, (sd[0] + sd[1]) / 2, .12, 4.2, 5.55, kleur('#6f726f'), 12); g.box(XL + .2, 4.3, (sd[0] + sd[1]) / 2 + 2, .16, .16, 9.6, C.steel); g.box(XL + .1, 4.45, (Z0 + ZE) / 2, .22, .24, 58, grijs); }
+    g.box(XL + 4.01, 2.3, Z0 + 1.52, 8.02, 4.6, 3.04, donker, 14); // technische ruimte links naast het podium
+    // Dak: donkere geluidsplaten met lichte stroken dwars op de hal, gordingen in de lengte
+    { const n = 24, d = (ZE - Z0) / n; for (let i = 0; i < n; i++) { const a = Z0 + i * d, m = a + d * .7, b = a + d; g.quad([XL, DAK, a], [XR, DAK, a], [XR, DAK, m], [XL, DAK, m], [.075, .075, .08], 14); g.quad([XL, DAK, m], [XR, DAK, m], [XR, DAK, b], [XL, DAK, b], licht, 12); } for (let x = -16.8; x < 17.5; x += 2.1) g.box(x, DAK - .1, (Z0 + ZE) / 2, .09, .2, ZE - Z0, zwart); }
+    // Vakwerkspanten dwars op elke kolomrij, onderkant 9,84 m
+    const sp = [Z0 + .25, ...KZ, ZE - .3]; for (const z of sp) { const y1 = DAK - .28; for (const y of [SP + .07, y1]) for (const e of [-.06, .06]) g.box((XL + XR) / 2, y, z + e, XR - XL, .13, .05, zwart); let P = null; const n = 18; for (let i = 0; i <= n; i++) { const x = XL + (XR - XL) * i / n, y = i % 2 ? y1 : SP + .07; if (P) balk(g, [P[0], P[1], z], [x, y, z], .05, .08, zwart); if (i % 2) balk(g, [x, SP + .07, z], [x, y1, z], .05, .06, zwart); P = [x, y]; } }
+    // Kolommen: slanke zwarte I-profielen met voetplaat, consoles en schoren naar het spant
+    for (const z of KZ) for (const s of S2) { const x = s * KX; for (const e of S2) g.box(x, SP / 2, z + e * .15, .3, SP, .022, zwart, 0); g.box(x, SP / 2, z, .02, SP, .29, zwart); g.box(x, .02, z, .5, .04, .5, C.dark); g.box(x, KB - .56, z, 1.05, .08, .3, grijs); for (const e of S2) balk(g, [x + e * .15, SP - 1.25, z], [x + e * 1.35, SP + .02, z], .09, .09, zwart); g.box(x + s * -.17, 1.5, z, .02, .22, .16, [.35, .02, .015]); }
+    // Kraanbaan op 6,28 m: aan weerszijden van elke kolomrij een I-ligger, halverwege elk vak een stalen juk naar het dak
+    for (const s of S2) { for (const e of S2) profiel(g, [s * KX + e * .4, KB - .27, Z0 + .3], [s * KX + e * .4, KB - .27, ZA], .24, .48, grijs); g.box(s * (KX - .4), KB + .02, (Z0 + ZA) / 2, .06, .06, 52, C.alu); for (const px of [92, 268, 445, 602, 760, 917]) { const z = Z0 + (1290 - px) / 22.17; if (z > ZA) continue; for (const e of S2) { g.box(s * KX + e * .4, (KB + SP) / 2, z - .24, .18, SP - KB, .18, zwart); g.box(s * KX + e * .4, (KB + SP) / 2, z + .24, .18, SP - KB, .18, zwart); } g.box(s * KX, 8.06, z, 1.1, .16, .7, zwart); } }
+    // Drie gele bovenloopkranen over het middenvak (plekken van de riggingtekening)
+    for (const [z, w] of [[Z0 + 14.9, 1], [Z0 + 27.7, 1], [Z0 + 40, 0]]) { for (const e of w ? [-.62, .62] : [0]) profiel(g, [-KX + .35, KB + .5, z + e], [KX - .35, KB + .5, z + e], .3, .56, geel); for (const s of S2) { g.box(s * (KX - .42), KB + .22, z, .3, .3, w ? 2.5 : 1.8, geel); for (const e of S2) g.box(s * (KX - .4), KB + .1, z + e * .8, .16, .16, .3, C.dark); } g.box(2.2, KB + .3, z, .9, .55, w ? 1 : .7, kleur('#a07c10')); g.tube([2.2, KB, z], [2.2, KB - .7, z], .02, C.alu, 0, 5); g.box(2.2, KB - .8, z, .16, .24, .12, geel); g.box(-1.5, KB + .5, z - (w ? .82 : .2), 1, .26, .02, zwart); }
+    // Vast riggingstaal: liggers over de linkerbeuk op 8,10 m, vier liggers boven het podium op 8,80 m
+    for (const px of [445, 602, 760, 917]) profiel(g, [XL + .1, 8.22, Z0 + (1290 - px) / 22.17], [-KX, 8.22, Z0 + (1290 - px) / 22.17], .2, .24, grijs); for (const x of [-3.3, -.25, .35, 4]) profiel(g, [x, 8.92, Z0 + .1], [x, 8.92, Z0 + 11.4], .2, .24, grijs); profiel(g, [-KX, 9.16, Z0 + 9.8], [KX, 9.16, Z0 + 9.8], .22, .24, grijs);
+    // Twee grote luchtkasten in de linkerbeuk (op de tekening de vakken waar niets mag hangen), en de ronde kanalen
+    for (const zc of [Z0 + 3.1, Z0 + 46.4]) { g.box(-11.8, 8.75, zc, 9.4, 1.9, 4.9, blik, 13); for (let i = 0; i < 5; i++) { g.box(-15.6 + i * 1.9, 8.75, zc, .07, 1.96, 4.96, C.dark); } for (const e of [-1.5, 1.5]) g.box(-11.8, 7.77, zc + e, 9.46, .05, .08, C.dark); } g.tube([XL + 1, 8.3, Z0 + 6], [XL + 1, 8.3, Z0 + 43.5], .42, blik, 0, 16); for (let z = Z0 + 8; z < Z0 + 43; z += 2.4) g.tube([XL + 1, 8.3, z], [XL + 1, 8.3, z + .06], .45, C.alu, 0, 16); for (const x of [-9.5, 9.2]) g.tube([x, 9.6, Z0 + 1], [x, 9.6, ZE - 1], .045, [.2, .035, .02], 0, 6);
+    // Lichtlijnen dwars op de hal, een per vak
+    for (let i = 0; i < 7; i++) { const z = Z0 + 9.9 + i * 7.19; for (const [a, b] of [[XL + 1.6, -KX - .7], [-KX + 1, KX - 1], [KX + .7, XR - 1]]) { g.box((a + b) / 2, 9.62, z, b - a, .06, .09, C.dark); const n = Math.floor((b - a) / 1.95); for (let k = 0; k < n; k++) g.box(a + (k + .5) * (b - a) / n, 9.57, z, 1.55, .05, .11, [2.7, 2.7, 2.6], 6); } }
+    // Balkon op 3,15 m: langs de rechterwand en over het toiletblok achter
+    const dek = kleur('#6f6b64'), rand = [.05, .052, .056], bh = BH - .16; g.box((BX + XR) / 2, bh, (Z0 + ZE) / 2, XR - BX, .32, ZE - Z0 - .02, dek, 10); g.box((TB[0] + BX) / 2, bh, (ZA + ZE) / 2, BX - TB[0], .318, ZE - ZA, dek, 10); g.box(BX - .02, bh, (Z0 + ZA) / 2, .06, .42, ZA - Z0, rand); g.box((TB[0] + BX) / 2, bh, ZA - .02, BX - TB[0], .42, .06, rand);
+    const hek = (a, b) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / 1.95)), P = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; for (let i = 0; i <= n; i++) { const [x, z] = P(i / n); g.box(x, BH + .5, z, .09, 1.02, .09, rand); } g.tube([a[0], BH + 1.1, a[1]], [b[0], BH + 1.1, b[1]], .035, C.steel, 0, 6); for (let y = .2; y < 1; y += .16) g.tube([a[0], BH + y, a[1]], [b[0], BH + y, b[1]], .008, C.alu, 0, 3); }; hek([BX, Z0 + .3], [BX, ZA]); hek([BX, ZA], [TB[0] + 2.7, ZA]); hek([TB[0], ZA + 3.2], [TB[0], ZE - .2]);
+    for (const z of [Z0 + 20.6, Z0 + 27.7]) g.tube([13.9, 0, z], [13.9, BH - .3, z], .09, zwart, 0, 10);
+    // Toiletblok achterin, met trap naar het balkon
+    wq([TB[0], ZA], [TB[1], ZA], 0, BH - .3, creme, 10); wq([TB[0], ZA], [TB[0], ZE], 0, BH - .3, creme, 10); wq([TB[1], ZA], [TB[1], ZE], 0, BH - .3, creme, 10); for (const x of [-6, -1.5, 3, 6.4]) { g.box(x, 1.08, ZA - .03, 1, 2.16, .06, zwart); g.box(x, 2.4, ZA - .04, .5, .16, .04, [1.2, 1.15, 1], 3); }
+    { const n = 17, x = TB[0] + 1.35, L = 4.4; for (let i = 0; i < n; i++) g.box(x, BH * (i + 1) / n - .03, ZA - L + (i + .5) * L / n, 1.3, .05, .3, C.steel); for (const s of S2) { balk(g, [x + s * .68, 0, ZA - L], [x + s * .68, BH, ZA], .05, .26, rand); g.rail([x + s * .68, .05, ZA - L], [x + s * .68, BH, ZA], 1, C.steel, 1.4); } }
+    // Onder het balkon: twee toegangssluizen, een berging en de lange bar
+    for (const [a, b] of HOK) { const w = kleur('#b9b2a2'); wq([HX, a], [HX, b], 0, BH - .3, w, 10); for (const z of [a, b]) wq([HX, z], [XR, z], 0, BH - .3, w, 10); const n = Math.max(1, Math.round((b - a) / 1.8)); for (let i = 0; i < n; i++) { const z = a + (i + .5) * (b - a) / n; for (const s of S2) g.box(HX - .04, 1.13, z + s * .4, .06, 2.26, .77, zwart); g.box(HX - .09, 1.05, z, .04, .05, 1.4, C.alu); g.box(HX - .06, 2.5, z, .04, .15, .36, [.04, .8, .28], 3); } }
+    { const a = -.6, b = 13.6, m = (a + b) / 2, L = b - a; g.box(15.3, .55, m, .7, 1.1, L, zwart, 12); g.box(15.25, 1.12, m, .85, .05, L + .1, kleur('#6a5a44')); g.box(XR - .25, 1.3, m, .45, 2.3, L, zwart); for (let i = 0; i < 6; i++) g.box(XR - .5, 1.7, a + (i + .5) * L / 6, .04, .75, L / 6 - .5, i % 2 ? [1.3, .5, .12] : [1.1, .95, .6], 3); g.box(14.95, 2.72, m, .1, .2, L, zwart); for (let z = a + 1; z < b; z += 1.6) g.box(15.1, 2.68, z, .12, .08, .12, [2.2, 1.6, .9], 3); }
+  },
+  mens(P, r) { for (let z = Z0 + 13; z < ZA; z += .62) for (const x of [BX + .55, BX + 1.3]) if (r() < .5) P.push([x + r() * .15, BH, z + r() * .2, Math.PI / 2 + (r() - .5) * .7 + Math.PI * .22, r()]); for (let x = TB[0] + 3.2; x < BX; x += .62) if (r() < .5) P.push([x, BH, ZA + .55 + r() * .3, Math.PI + (r() - .5) * .4, r()]); }
+};
+// Het zaallicht hier zijn lichtlijnen, geen spots: geen losse schijnwerpers tekenen
+const zet = AL.zetZaal; AL.zetZaal = id => { const q = zet(id); if (AL.HALL.id === 'klok') AL.FLOODS.length = 0; return q; };
+}

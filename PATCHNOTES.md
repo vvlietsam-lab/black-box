@@ -1,0 +1,24 @@
+# Patch notes
+
+## 0.9.3 (23 december 2026, 22:15)
+- Openbare versie op GitHub, zonder muziek: laad je eigen nummers of set
+- Patch notes staan nu in het menu
+
+## 0.9.2 (23 december 2026, 21:53)
+- Balk bovenin: van zaal naar show, aanpassen, bouwen en lichttafel zonder terug naar het menu
+- Je show, je muziek en je plek in de set gaan mee
+- Lichttafel in drie maten met M: groot, compact en mini
+- Weergave: zet elk blok knoppen los aan of uit
+- Bouwen begint vanuit de show die je open hebt
+- De lichttafel hangt geen extra lampen meer in een show die je zelf hebt gebouwd
+
+## 0.9.1 (23 december 2026, 20:11)
+- Lichtgevende palen in Elementenstraat
+- Rij kleurknoppen op de lichttafel
+- Een set inladen laat het beeld niet meer haperen
+
+## 0.9 (23 december 2026, 20:06)
+- Hele sets afspelen: mp3 of wav van meer dan een uur
+- Thuishaven een stuk lichter voor je videokaart
+- Het beeld wordt vanzelf weer scherp na een hapering
+- ArenA: tweede ring dicht, losse groepjes op de eerste
