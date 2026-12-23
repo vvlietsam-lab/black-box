@@ -1,6 +1,12 @@
 # Patch notes
 
-## 0.11 (23 december 2026, 22:26)
+## 0.12 (23 december 2026, 22:25)
+- Nieuwe zaal: GelreDome Arnhem, met Rave of the Year 2026 en Qlimax 2023
+- Nieuwe zaal: Rotterdam Ahoy, met A Nightmare in Rotterdam 2023 en 2024
+- Nieuwe zaal: Brabanthallen Den Bosch, met Masters of Hardcore 2024, 2025 en 2026
+- Nieuwe zaal: ING Arena (Paleis 12) Brussel, met Rave Rebels 2019 en 2021
+
+## 0.11 (23 december 2026, 22:21)
 - Tips op de lichttafel: hij stelt voor welke pad je aanzet, wanneer je wisselt, zwart trekt en klapt. De pad licht op. Uitzetten kan bij Weergave (M)
 - Thuishaven opent veel sneller
 
