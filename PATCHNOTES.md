@@ -1,5 +1,12 @@
 # Patch notes
 
+## 0.10 (23 december 2026, 22:20)
+- Nieuwe zaal: Werkspoorkathedraal Utrecht, met Soenda Indoor 2022, 2023, 2024, 2025 en 2026
+- Nieuwe zaal: SugarFactory Amsterdam, met Awakenings ADE 2025 en Drumcode ADE 2026
+- Nieuwe zaal: Hemkade 48 Zaandam, met Music On 2023 en Multigroove 2024
+- Nieuwe zaal: Complex Maastricht, met Claydrum en januari 2025
+- Menu: titel van Lichttafel wordt niet meer afgekapt
+
 ## 0.9.3 (23 december 2026, 22:15)
 - Openbare versie op GitHub, zonder muziek: laad je eigen nummers of set
 - Patch notes staan nu in het menu
