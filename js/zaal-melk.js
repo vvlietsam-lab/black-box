@@ -1,0 +1,48 @@
+// De Melkfabriek, Flessenloods, Arnhem. Laadt na zalen.js.
+// Van de foto's en de plattegrond van Nacht Wacht 2023: dak van losse platen, betonnen kolommen met console, buiskolommen op een betonvoet, glazen achterwand. Maten zijn geschat.
+{
+const T = THREE, C = AL.COL, S2 = [-1, 1], kl = h => { const c = new T.Color(h); return [c.r, c.g, c.b]; };
+const X = 12, KU = 8.2, Z0 = -33, Z1 = 33, VAK = 6, GOOT = 6.5, NOK = 7.3, BEUK = 4.9, SL = .9, OP = .3; // slag van de dakplaten en het open deel ervan
+const ry = x => Math.abs(x) <= KU ? NOK - (NOK - GOOT) * Math.abs(x) / KU : BEUK, L = i => Z0 + i * VAK;
+// Plekken waar platen ontbreken: [vak, kant, begin, eind over de breedte 0..1]
+const GAT = [[2, -1, .25, .8], [4, 1, .1, .62], [6, -1, .45, 1], [7, 1, .5, .95], [9, -1, .08, .5], [9, 1, .3, .85]], LICHT = [];
+const gat = (i, s, u) => GAT.some(q => q[0] === i && q[1] === s && u >= q[2] && u <= q[3]);
+AL.MELK = { X, KU, GOOT, NOK, BEUK, SL, OP, VAK, Z0, Z1, GAT, LICHT };
+// Valt de zon hier? Terugrekenen naar het dak of de zijwand en kijken of daar een opening zit. uZl.w = .25 betekent: deze zaal
+const GL = GAT.map(([i, s, a, b]) => `if(q.y>${(Z0 + i * VAK).toFixed(2)}&&q.y<${(Z0 + (i + 1) * VAK).toFixed(2)}&&u>${a.toFixed(2)}&&u<${b.toFixed(2)}&&q.x*${s}.>0.) o=1.;`).join(' ');
+AL.MELK.ZON = `float zonDoor(vec3 p,vec3 uZ){ if(abs(p.x)>${X.toFixed(2)}||p.z<${Z0.toFixed(2)}||p.z>${Z1.toFixed(2)}) return 0.; float t=(${((GOOT + NOK) / 2).toFixed(2)}-p.y)/uZ.y; vec2 q=p.xz+uZ.xz*t; if(abs(q.x)<${KU.toFixed(2)}&&t>0.){ if(q.y<${Z0.toFixed(2)}) return 0.; float u=abs(q.x)/${KU.toFixed(2)},o=0.,f=fract((q.y-(${Z0.toFixed(2)}))/${SL.toFixed(2)}),a=${(1 - OP / SL).toFixed(3)},w=.035+.012*p.y; o=smoothstep(a-w,a+w,f)*(1.-smoothstep(1.-w,1.,f))*.85; ${GL} float b=abs(fract((q.y-(${Z0.toFixed(2)}))/${VAK.toFixed(1)}+.5)-.5)*${VAK.toFixed(1)}; return o*smoothstep(.14,.3,b); }
+    float tw=(sign(uZ.x)*${X.toFixed(2)}-p.x)/uZ.x,y=p.y+uZ.y*tw,z=p.z+uZ.z*tw; if(tw<=0.||z<${Z0.toFixed(2)}||z>${Z1.toFixed(2)}||y>${BEUK.toFixed(2)}) return 0.; float v=(z-(${Z0.toFixed(2)}))/${VAK.toFixed(1)},i=floor(v),r=fract(v)*${VAK.toFixed(1)}; if(r<.3||r>${(VAK - .3).toFixed(1)}) return 0.; if(uZ.x<0.&&(i==5.||i==8.)) return step(y,3.5); return step(2.7,y)*step(y,4.3)*step(mod(i,4.),2.5)*.7; }`;
+AL.LIGHT = AL.LIGHT.replace('vec3 barL(vec3 p, vec3 n){', AL.MELK.ZON + '\nvec3 barL(vec3 p, vec3 n){ if(uZl.w>.2&&uZl.w<.3) return uZon*max(0.,dot(n,uZonD))*zonDoor(p+n*.02,uZonD);');
+AL.ZALEN.melk = { kaats: 2.4, n: 'De Melkfabriek', stad: 'Arnhem', cap: 2500, nevel: .0042,
+  st: 'Nagebouwd van foto\'s en de plattegrond van Nacht Wacht 2023. Alle maten en de capaciteit zijn geschat.',
+  d: 'De Flessenloods van een verlaten zuivelfabriek: beton, buiskolommen en een dak vol gaten waar overdag de zon doorheen valt.',
+  x: X, z0: Z0, z1: Z1, trim: 6, nok: NOK, dak: x => ry(x) - .12, fx: .34, fy: .5, fz: .84, z00: -32.4, fl: [3.4, 11, 6.2, -27], zlk: [.96, .98, 1], stH: 1.25, boil: 'vol', pal: 'ijs',
+  kan: { foh: 1, laser: 1, co2: 1, vuur: 0, scherm: 1, pa: 'array', rig: 'productie' }, camN: { zij: 'Zijbeuk', dak: 'Onder de dakplaten' },
+  cams: { foh: [[1.7, 2.9, 15], [0, 3.6, -20], 64], midden: [[2.4, 1.84, 0], [-.2, 3.7, -24], 78], zij: [[10.4, 1.9, 4], [-3, 3.5, -16], 76], dak: [[5.4, 5.7, 14], [-1, 1.8, -14], 78], pit: [[2.8, 1.8, -20.5], [-.4, 3.3, -31], 82], dj: [[1.1, 3.3, -31.2], [-.4, 2.8, 20], 84], balkon: [[-6.4, 5.2, 27], [1, 2.6, -14], 66] },
+  kol: [], vrij: (x, z) => Math.abs(Math.abs(x) - KU) < .75 && Math.abs((z - Z0) / VAK - Math.round((z - Z0) / VAK)) < .13 || Math.hypot(x + 2.2, (z + 21) % 12 > 6 ? 9 : (z + 21) % 12 < -6 ? 9 : (z + 21) % 12) < .75 || (Math.abs(x) > KU && AL.hash(Math.round(x * 11), Math.round(z * 11)) > .5) || AL.hash(Math.round(x * 13), Math.round(z * 13)) > Math.min(1, 1.5 - Math.hypot(x, z + 24) / 66),
+  mens(P, r) { for (let z = -8; z < 8; z += .7) if (r() < .8) P.push([10.3 + r() * .3, 0, z, Math.PI / 2 + r() - .5, r()]); },
+  pa(g, rig) { const s = rig.stage, z = s.z + s.d / 2; for (const k of S2) { AL.lijnarray(g, k * 6.6, 5.2, Math.max(z, -25) + .4, k * .08, 6, ry(6.6) - .1); for (let i = 0; i < 3; i++) for (const y of [.46, 1.4]) AL.kastje(g, k * (4.2 + i * 1.3), y, z + .7, 1.22, .92, .95); } },
+  geo(g) { LICHT.length = 0;
+    const beton = kl('#8d8a83'), betonD = kl('#6f6c66'), vloer = kl('#6a675f'), plaat = [.075, .078, .08], buis = kl('#5b6063'), roest = kl('#6a4a34'), steen = kl('#7b5848'), wit = kl('#a8a69e');
+    const licht = (a, b, c, d, k) => LICHT.push([a, b, c, d, k]);
+    g.quad([-X, 0, Z1], [X, 0, Z1], [X, 0, Z0], [-X, 0, Z0], vloer, 2); for (let i = 1; i < 11; i++) g.box(0, .002, L(i), 2 * X, .012, .04, [.015, .015, .015]); for (const x of [-1.1, 1.1]) g.box(x, .003, 0, .14, .014, Z1 - Z0, kl('#4c4842'));
+    // Dak van het middenschip: platen met om de 90 cm een open strook, en hele stukken die weg zijn
+    for (const s of S2) for (let i = 0; i < 11; i++) for (let k = 0; k * SL < VAK - .01; k++) { const z0 = L(i) + k * SL, z1 = z0 + SL - OP, n = 5; for (let j = 0; j < n; j++) { const a = s * KU * j / n, b = s * KU * (j + 1) / n, weg = gat(i, s, (j + .5) / n), q = (p, r, f) => { const Q = [[a, ry(a), p], [b, ry(b), p], [b, ry(b), r], [a, ry(a), r]]; if (s > 0) Q.reverse(); f(Q); }; if (!weg) { const w = .7 + .55 * AL.hash(i * 7 + k, j, s); q(z0, z1, Q => g.quad(...Q, plaat.map(v => v * w), 14)); q(z1, z0 + SL, Q => licht(...Q, .85)); } else q(z0, z0 + SL, Q => licht(...Q, 1.25)); } }
+    // Gordingen, dwarsbalken en de goot waar het schip op de lagere zijbeuk aansluit
+    for (let k = -6; k <= 6; k++) { const x = k * KU / 6.4; g.box(x, ry(x) - .11, 0, .08, .15, Z1 - Z0, roest); }
+    for (let i = 0; i <= 11; i++) { const z = Math.max(Z0 + .25, Math.min(Z1 - .25, L(i))); for (const s of S2) { const M = new T.Matrix4(), a = Math.atan2(NOK - GOOT, KU); g.box(s * KU / 2, (NOK + GOOT) / 2 - .48, z, KU / Math.cos(a), .5, .32, betonD, 0, M.makeRotationZ(-s * a)); g.box(s * (KU + X) / 2, BEUK - .24, z, X - KU, .44, .32, betonD);
+      const x = s * KU; g.box(x, GOOT / 2, z, .72, GOOT, .62, beton, 22); g.box(x, .75, z, .8, 1.5, .7, betonD); { const a = [x - s * .36, GOOT - 1.7], b = [x - s * 1.7, GOOT - .55], c = [x - s * 1.7, GOOT - .3], d = [x - s * .36, GOOT - .3], v = (q, e) => [q[0], q[1], z + e * .3]; g.quad(v(a, -1), v(b, -1), v(b, 1), v(a, 1), beton); for (const e of S2) { const Q = [v(a, e), v(b, e), v(c, e), v(d, e)]; if (e * s > 0) Q.reverse(); g.quad(...Q, beton); } } g.box(s * (X - .2), BEUK / 2, z, .4, BEUK, .5, beton, 22); } }
+    for (const s of S2) { g.box(s * KU, (GOOT + BEUK) / 2 + .05, 0, .24, GOOT - BEUK + .1, Z1 - Z0, betonD); g.quad([Math.min(s * KU, s * X), BEUK, Z0], [Math.max(s * KU, s * X), BEUK, Z0], [Math.max(s * KU, s * X), BEUK, Z1], [Math.min(s * KU, s * X), BEUK, Z1], plaat, 14); }
+    // Buiskolommen op een betonvoet, een rij net naast het midden
+    for (let z = -21; z < 30; z += 12) { g.tube([-2.2, .9, z], [-2.2, ry(-2.2) - .4, z], .15, buis, 0, 12); g.add(new T.CylinderGeometry(.3, .42, .95, 14).translate(-2.2, .47, z), betonD); g.box(-2.2, ry(-2.2) - .5, z, .8, .12, .5, buis); g.tube([-2.2, ry(-2.2) - 1.3, z], [-3.2, ry(-3.2) - .55, z], .05, buis, 0, 6); g.tube([-2.2, ry(-2.2) - 1.3, z], [-1.2, ry(-1.2) - .55, z], .05, buis, 0, 6); }
+    // Zijwanden: gemetselde borstwering, daarboven een raamstrook. Aan de zuidkant (links) staan twee roldeuren open
+    const wand = (s, z0, z1, y0, y1, c = steen, t = 0) => { const a = s > 0 ? z1 : z0, b = s > 0 ? z0 : z1; g.quad([s * X, y0, a], [s * X, y0, b], [s * X, y1, b], [s * X, y1, a], c, t); };
+    for (const s of S2) for (let i = 0; i < 11; i++) { const a = L(i), b = L(i + 1), open = s < 0 && (i === 5 || i === 8), Q = (y0, y1, k) => { const q = [[s * X, y0, a + .3], [s * X, y0, b - .3], [s * X, y1, b - .3], [s * X, y1, a + .3]]; if (s > 0) q.reverse(); licht(...q, k); }; if (open) { wand(s, a, b, 3.5, BEUK, wit); Q(0, 3.5, 1.5); g.box(s * (X - .1), 3.62, (a + b) / 2, .3, .34, VAK - .5, C.steel); continue; } wand(s, a, b, 0, 2.7, i % 3 ? steen : wit); wand(s, a, b, 4.3, BEUK, betonD); if (i % 4 === 3) wand(s, a, b, 2.7, 4.3, [.03, .03, .032], 9); else Q(2.7, 4.3, .95); for (let k = 0; k <= 5; k++) g.box(s * (X - .03), 3.5, a + .3 + k * (VAK - .6) / 5, .06, 1.6, .05, C.dark); g.box(s * (X - .03), 3.5, (a + b) / 2, .06, .05, VAK - .6, C.dark); }
+    // Kopwanden: zwart doek achter het podium, achterin een glazen pui met de doorgang naar de chill
+    g.quad([-X, 0, Z0], [X, 0, Z0], [X, NOK, Z0], [-X, NOK, Z0], [.018, .018, .02], 9); g.quad([X, 0, Z1], [KU, 0, Z1], [KU, BEUK, Z1], [X, BEUK, Z1], steen); g.quad([-KU, 0, Z1], [-X, 0, Z1], [-X, BEUK, Z1], [-KU, BEUK, Z1], steen);
+    for (let i = 0; i < 8; i++) { const a = -KU + .4 + i * (2 * KU - .8) / 8, b = a + (2 * KU - .8) / 8, deur = i === 3 || i === 4; licht([b, deur ? 0 : 1, Z1 - .02], [a, deur ? 0 : 1, Z1 - .02], [a, 5.7, Z1 - .02], [b, 5.7, Z1 - .02], deur ? 1.4 : 1.1); g.box(b, 3, Z1 - .08, .09, 6, .1, C.dark); if (!deur) g.box((a + b) / 2, .5, Z1 - .06, b - a, 1, .12, steen); } for (const y of [2.6, 4.2, 5.75]) g.box(0, y, Z1 - .08, 2 * KU, .08, .1, C.dark); g.quad([KU, 5.7, Z1], [-KU, 5.7, Z1], [-KU, NOK, Z1], [KU, NOK, Z1], betonD);
+    // Bar in de noordelijke zijbeuk, zoals op de plattegrond
+    g.box(11, .55, 0, .5, 1.1, 14, [.05, .05, .05]); g.box(11, 1.12, 0, .72, .06, 14.2, C.steel); g.box(10.73, .12, 0, .02, .06, 13.6, [1.1, .5, .06], 3); for (const [x, z] of [[X - .3, -20], [-X + .3, -14], [X - .3, 20]]) g.box(x, 2.45, z, .06, .2, .5, [.04, .75, .26], 3); }
+};
+if (!AL.ZAALOK.includes('melk')) AL.ZAALOK.push('melk');
+}

@@ -1,5 +1,10 @@
 # Patch notes
 
+## 0.15 (24 december 2026, 13:54)
+- Nieuwe zaal: De Melkfabriek in Arnhem (Flessenloods), met Nacht Wacht overdag en 's avonds
+- De zon staat waar hij op 19 augustus echt staat en valt door de dakstroken, ontbrekende platen, ramen en open roldeuren, met vlekken op vloer, muren en publiek
+- Lichtstralen in de nevel. Meer rook geeft dikkere stralen, na zonsondergang is het donker
+
 ## 0.14 (24 december 2026, 13:45)
 - Rook gedraagt zich nu als rook: hij ontstaat bij het podium, rolt de zaal in, trekt uit elkaar, zakt weg en is na 10 tot 20 seconden verdwenen
 - Buiten nemen de wind en vlagen de wolk mee
