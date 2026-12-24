@@ -1,5 +1,10 @@
 # Patch notes
 
+## 0.14 (24 december 2026, 13:45)
+- Rook gedraagt zich nu als rook: hij ontstaat bij het podium, rolt de zaal in, trekt uit elkaar, zakt weg en is na 10 tot 20 seconden verdwenen
+- Buiten nemen de wind en vlagen de wolk mee
+- De rookknop is een stoot, hij blijft niet meer aan staan. Vasthouden geeft meer rook
+
 ## 0.13 (24 december 2026)
 - Rook blijft hangen na CO2. Een kleine zaal loopt vol, in een grote zaal is het een laag bij de grond, buiten waait het weg. Bundels lichten op in de slierten
 - Nieuwe knop Rook (komma-toets): ingedrukt houden om de zaal te vullen. De tips noemen hem voor een drop
