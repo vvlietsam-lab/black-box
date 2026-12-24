@@ -11,7 +11,7 @@ AL.ZALEN.complex = { kaats: 2.6,
   x: X, z0: Z0, z1: Z1, trim: 5, nok: H, fx: .42, fy: .4, fz: .52, z00: -14.6, fl: [3.8, 6, 5.5, -12], zlk: [1, .88, .72], stH: .8, boil: 'vol', pal: 'cyaan',
   kan: { foh: 0, laser: 1, co2: 1, vuur: 0, scherm: 1, pa: 'plafond', rig: 'huis', boothw: 4 },
   camN: { balkon: 'Balkon', zij: 'Onder het balkon', dak: 'Naast de bol' },
-  cams: { foh: [[.7, 2.1, 12.6], [0, 2.9, -9], 68], midden: [[-1.8, 1.78, 4.6], [.3, 3, -11], 80], balkon: [[7.5, BY + 1.5, 7.4], [-1.6, 1.5, -9], 66], zij: [[8.2, 1.8, 1.4], [-1.8, 2.7, -10], 78], dak: [[-2.6, 4.7, 7.5], [.6, 1.9, -8], 78], pit: [[2.2, 1.78, -6], [-.3, 2.5, -13], 82] },
+  cams: { foh: [[.7, 2.1, 12.6], [0, 2.9, -9], 68], midden: [[-1.8, 1.78, 4.6], [.3, 3, -11], 80], balkon: [[6.72, BY + 1.35, 9.4], [-1.4, 1.7, -9], 72], zij: [[8.2, 1.8, 1.4], [-1.8, 2.7, -10], 78], dak: [[-2.6, 4.7, 7.5], [.6, 1.9, -8], 78], pit: [[2.2, 1.78, -6], [-.3, 2.5, -13], 82] },
   kol: KOL, vrij: (x, z) => x > 8.55 && z > BZ[0] - .3 && z < BZ[1] + .3,
   mens(P, r) { for (let z = BZ[0] + .4; z < BZ[1] - .3; z += .56) for (const [x, k] of [[BX0 + .45, .85], [BX0 + 1.15, .5], [BX0 + 1.9, .2]]) if (r() < k) P.push([x + r() * .15, BY, z + r() * .1, Math.atan2(-6, -11 - z) + (r() - .5) * .4, r()]); for (let z = BZ[0] + 1; z < BZ[1] - 1; z += 2.1) if (r() < .7) P.push([9.35, 0, z, -Math.PI / 2 + (r() - .5) * .5, r()]); },
   // Hangende luidsprekers: twee hoge kasten naast elkaar, voor en halverwege de zaal

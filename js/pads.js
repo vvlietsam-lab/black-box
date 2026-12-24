@@ -93,11 +93,12 @@ AL.Pads = class {
   }
   // Tip: wat een lichtman hier zou doen, uit het deel van de track en hoe lang het nog duurt. Volgt je keuze: heb je gewisseld, dan zwijgt hij tot de volgende zin
   advies(b) {
-    const h = this.h, live = h.show.track.live && !h.weet(), q = this.deel(b), K = AL.LOOKS, y = live ? 'groove' : q.s.type, in0 = b - q.s.b0, naar = !live && q.v ? q.v.type : '', nu = h.nu(), iets = nu.id || nu.bh, kan = k => h.fx[k] && h.kan(k);
+    const h = this.h, live = h.show.track.live && !h.weet(), q = this.deel(b), K = AL.LOOKS, y = live ? 'groove' : q.s.type, in0 = Math.max(0, b - q.s.b0), naar = !live && q.v ? q.v.type : '', nu = h.nu(), iets = nu.id || nu.bh, kan = k => h.fx[k] && h.kan(k);
     if (naar === 'drop' && q.over <= 4) return { t: 'Houd <kbd>B</kbd> vast: zwart tot de drop', w: 'b' };
     if (naar === 'drop' && q.over <= 8) return { t: 'Vinger op <kbd>Enter</kbd>: klap op de drop', w: 'klap' };
     if (y === 'drop' && in0 >= 0 && in0 < 1.5) return { t: 'Nu: klap met <kbd>Enter</kbd>', w: 'klap' };
     const bk = SOORT[y] || 'groove'; if (!this.volgt && this.deckNr < 0 && this.bank !== bk && !(naar === 'drop' && this.bank === 'drop')) return { t: `Pak de bank ${BANK[bk]}`, w: 'bank:' + bk };
+    if (naar === 'drop' && q.over > 8 && q.over <= 28 && y !== 'drop' && iets && h.rook() < .22) return { t: 'Vul de zaal: houd <kbd>,</kbd> vast voor rook', w: '' };
     const Z = y === 'build' ? 8 : y === 'drop' ? 32 : y === 'groove' ? 32 : 64, zin = Math.floor(in0 / Z), sl = y + q.s.b0 + ':' + zin; if (sl !== this.zin) { this.zin = sl; this.zinId = nu.id; this.fxOud = 0; }
     const L = (this.lijst || []).map((p, i) => ({ p, i, e: p && p.id ? K[p.id].e : -1 })).filter(q => q.e >= 0).sort((a, c) => a.e - c.e); if (!L.length) return null;
     const gewisseld = iets && nu.id !== this.zinId, rest = Z - (in0 - zin * Z), uit = Math.min(rest, live ? 99 : q.over);
@@ -105,7 +106,7 @@ AL.Pads = class {
       if (y === 'drop' && !this.fxOud && (in0 % 16) > 12) for (const [k, t] of [['c', 'CO2'], ['l', 'lasers']]) if (kan(k) && (zin + (k === 'l')) % 2 === 0) return { t: `Straks op de een: ${t} met <kbd>${k.toUpperCase()}</kbd>`, w: k };
       return { t: naar === 'drop' && uit === q.over ? `Laat staan. Drop over ${m} ${m === 1 ? 'maat' : 'maten'}` : `Laat staan. Wissel over ${m} ${m === 1 ? 'maat' : 'maten'}`, w: '', stil: 1 }; }
     const v = y === 'build' ? Math.min(1, .2 + .8 * in0 / Math.max(8, in0 + q.over)) : y === 'drop' ? [.95, .7, 1, .55][zin % 4] : y === 'groove' ? [.3, .55, .75, .45][((zin % 4) + 4) % 4] : [.05, .3, .15, .45][((zin % 4) + 4) % 4];
-    let j = Math.round(v * (L.length - 1)); if (L[j].p.id === nu.id) j = j > 0 ? j - 1 : j + 1; const c = L[Math.min(L.length - 1, j)], w = `<b>${esc(this.naam(c.p))}</b> <kbd>${(c.i + 1) % 10}</kbd>`;
+    const klemp = (i, n) => Math.max(0, Math.min(n - 1, i)); let j = Math.round((v || 0) * (L.length - 1)); if (L[j].p.id === nu.id) j = j > 0 ? j - 1 : j + 1; const c = L[klemp(j, L.length)], w = `<b>${esc(this.naam(c.p))}</b> <kbd>${(c.i + 1) % 10}</kbd>`;
     return { t: (!iets ? 'Zet aan: ' : y === 'build' ? 'Bouw op met ' : y === 'drop' ? 'Wissel naar ' : bk === 'rust' ? 'Maak het rustig met ' : 'Tijd voor ') + w, w: 'pad:' + c.i };
   }
   tip(b) {

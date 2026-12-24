@@ -1,5 +1,14 @@
 # Patch notes
 
+## 0.13 (24 december 2026)
+- Rook blijft hangen na CO2. Een kleine zaal loopt vol, in een grote zaal is het een laag bij de grond, buiten waait het weg. Bundels lichten op in de slierten
+- Nieuwe knop Rook (komma-toets): ingedrukt houden om de zaal te vullen. De tips noemen hem voor een drop
+- Overdag valt er daglicht in de tent van Verknipt, de loods en de circustent van Thuishaven. 's Nachts is het er echt donker
+- Verknipt en Thuishaven lopen nu door tot 00:30, zodat je ze ook in het donker kunt spelen
+- Werkspoorkathedraal is 's nachts een stuk donkerder
+- Rave Rebels: zes edities erbij, van april 2022 tot april 2026
+- Opgelost: tips konden het beeld laten vastlopen aan het begin van een track
+
 ## 0.12 (23 december 2026, 22:25)
 - Nieuwe zaal: GelreDome Arnhem, met Rave of the Year 2026 en Qlimax 2023
 - Nieuwe zaal: Rotterdam Ahoy, met A Nightmare in Rotterdam 2023 en 2024
