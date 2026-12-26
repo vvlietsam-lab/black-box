@@ -1,5 +1,12 @@
 # Patch notes
 
+## 0.17 (26 december 2026, 16:49)
+- SoFi Stadium: foliedak met daglicht, ovaal scherm rondom en lampjes in het dak
+- Santiago Bernabéu met het dak dicht: vier ringen en een scherm dat helemaal rondloopt
+- Creamfields Steel Yard: boogtent van negentig meter diep, open aan de zijkanten
+- Zes nieuwe shows: SoFi en Bernabéu met het podium op de kop of in het midden, Steel Yard 2016 en 2019
+- Alle drie met dag en nacht
+
 ## 0.16 (26 december 2026, 16:14)
 - Graphics: de zes technieken uit je video plus honderd andere. Alle 106 staan in het nieuwe tabblad Graphics, 39 zijn nieuw of vernieuwd
 - Oud en nieuw vergelijken met een schuif, bij Instellingen
