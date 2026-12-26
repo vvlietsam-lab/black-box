@@ -233,7 +233,7 @@ AL.matScreen = () => new T.ShaderMaterial({ uniforms: { ...AL.shared(...base), u
     if(uMode<9.5) return mix(uA,vec3(1.),.7);
     if(uMode<10.5){ float y=u.y-.42; vec2 g=vec2(p.x/abs(y),1./abs(y)); float l=max(smoothstep(.93,1.,fract(g.x*1.6)),smoothstep(.9,1.,fract(g.y*.7+b*(y<0.?1.:-1.)))); return uA*l*smoothstep(.0,.35,abs(y))*1.2+uB*exp(-abs(y)*40.)*(.4+hit); }
     if(uMode<11.5){ vec2 q=p*1.4; float t=uT*.12; vec2 w=vec2(texture(uNoise,vec3(q*.5,t)).r,texture(uNoise,vec3(q*.5+4.,t)).g); float n=texture(uNoise,vec3(q*.8+w*1.4,t*.7)).r; float l=pow(abs(sin(n*24.)),12.); return uA*l*1.1+uB*pow(n,4.)*.7; }
-    if(uMode<12.5) return texture2D(uVid,u).rgb*1.5;
+    if(uMode<12.5) return texture2D(uVid,u).rgb*1.5; if(uMode>13.5) return mix(uA,vec3(1.),.35);
     float x=step(.5,fract((abs(p.x)*2.2+p.y*1.6)-b*.5)); return uA*x*(.4+hit); }
   void main(){ vec2 px=vUv*uSize*14.; vec2 q=(floor(px)+.5)/(uSize*14.); vec2 u=vec2(mix(uUv.x,uUv.y,q.x),mix(uUv.z,uUv.w,q.y)); if(uCirc>.5&&length(vUv-.5)>.5) discard; float lod=clamp(length(cameraPosition-vP)/18.,0.,1.); vec2 f=fract(px)-.5; float dotp=mix(smoothstep(.55,.2,length(f))*1.7,1.,lod); vec2 md=abs(fract(vUv*uSize/.5)-.5); float seam=1.-.12*smoothstep(.485,.5,max(md.x,md.y)); vec3 c=(dot(vNw,cameraPosition-vP)>0.?content(u)*uGain*dotp*seam:vec3(0.))+vec3(.006)*litDiffuse(vP,vec3(0.,0.,1.),1.)+uHouse*.02; gl_FragColor=vec4(c+inscatter(cameraPosition,vP),1.); }` });
 

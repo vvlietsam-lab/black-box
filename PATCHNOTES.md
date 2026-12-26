@@ -1,5 +1,15 @@
 # Patch notes
 
+## 0.18 (26 december 2026, 18:22)
+- Zaallicht: het kenmerk van elke zaal doet mee in de show, van de schermring in het Bernabéu en de kolommen in Elementenstraat tot de graantrechters, kraanbanen, tentbogen en dakspanten
+- Nieuwe knop Zaal (Z) op de lichttafel: alleen de zaal zelf licht op, de rest gaat uit
+- Stadions: lampen aan de schermring, en licht dat over het scherm rondloopt
+- Steel Yard opnieuw gebouwd naar foto's: 45 stalen bogen, zwart zeil, podium van drie meter en LED-kolommen
+- Bernabéu naar foto's: donkerblauwe stoelen, licht dak en een schermring met schuine hoeken
+- Podium in het midden: ringen hangen er nu recht boven, zwarte palen en achterdoek zijn weg
+- Lichttafel op een liggende telefoon neemt nog maar de helft van het beeld in
+- Opgelost: tekst op de ovale schermen stond in de verkeerde volgorde, onleesbare Shuffle-knop, meldingen over knoppen
+
 ## 0.17.1 (26 december 2026, 17:07)
 - Opgelost: beide zalen van Verknipt openden niet meer sinds 0.17
 

@@ -206,7 +206,8 @@ AL.compile = cfg => {
   c.push([!cfg.pyro, cfg.pyro ? 'Vuurwerk: melden bij de provincie, nooit boven publiek' : 'Geen vuurwerk']);
   c.push([!cfg.fire || (mid ? false : true), cfg.fire ? (mid ? 'Vuur: te dicht op publiek rondom, 3 m verplicht' : 'Vuur: 3 m afstand, brandwacht en plan 2 weken vooraf') : 'Geen open vuur']);
   c.push([cfg.stage === 'kop', cfg.stage === 'kop' ? 'Standaardpodium 18 x 12 m' : 'Afwijkend podium: overleg en meerkosten']);
-  { const q = AL.ZALEN && AL.ZALEN[cfg.zaal]; if (q && q.paal && !(cfg.off || []).includes('palen')) for (const p of q.paal) o.trusses.push({ a: [p.x, p.y0, p.z], b: [p.x, p.y1, p.z], L: p.y1 - p.y0, piv: (p.y0 + p.y1) / 2, k: p.k, grp: 'paal', mv: '', bare: true, stand: true, led: true, heads: 0, id: o.trusses.length, face: 0, big: 1.55, paal: p.s }); }
+  { const q = AL.ZALEN && AL.ZALEN[cfg.zaal]; if (q && q.hoogLamp && !(cfg.off || []).includes('palen')) for (const p of q.hoogLamp) o.trusses.push({ a: p.a.slice(), b: p.b.slice(), L: Math.hypot(p.b[0] - p.a[0], p.b[2] - p.a[2]), piv: p.a[1], k: p.k, grp: 'roof', mv: '', bare: true, stand: true, led: false, heads: 3, id: o.trusses.length, face: 0, big: 0, hoog: 1 }); }
+  { const q = AL.ZALEN && AL.ZALEN[cfg.zaal]; if (q && q.paal && !(cfg.off || []).includes('palen')) for (const p of q.paal) o.trusses.push({ a: p.a ? p.a.slice() : [p.x, p.y0, p.z], b: p.b ? p.b.slice() : [p.x, p.y1, p.z], L: p.a ? Math.hypot(p.b[0] - p.a[0], p.b[1] - p.a[1], p.b[2] - p.a[2]) : p.y1 - p.y0, piv: p.a ? (p.a[1] + p.b[1]) / 2 : (p.y0 + p.y1) / 2, k: p.k, grp: 'paal', mv: '', bare: true, stand: true, led: true, heads: 0, id: o.trusses.length, face: 0, big: p.big || 1.55, paal: p.s }); }
   return o;
 };
 // ---- Losse onderdelen: zelf te plaatsen. x,y,z in meters, ry en rz in graden
