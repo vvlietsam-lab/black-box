@@ -1,5 +1,12 @@
 [
  {
+  "v": "0.17.1",
+  "t": "26 december 2026, 17:07",
+  "r": [
+   "Opgelost: beide zalen van Verknipt openden niet meer sinds 0.17"
+  ]
+ },
+ {
   "v": "0.17",
   "t": "26 december 2026, 16:49",
   "r": [

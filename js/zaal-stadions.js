@@ -75,9 +75,9 @@ const band = (f, n, her) => { const o = []; for (let i = 0; i < n; i++) { const 
       d: 'Een stadion onder een doorzichtig dak, met een ovaal scherm van ruim honderd meter boven je hoofd.',
       camN: { balkon: 'Tweede ring', zij: 'Eerste ring', dak: 'Onder het scherm' },
       cams: { foh: [[2.4, 3.4, 15.4], [0, 12, -46], 68], pit: [[8, 1.82, -30], [-.5, 8, -50], 86], midden: [[-10, 1.86, 2], [2, 17, -46], 84], balkon: [[14, 25.4, HZ + 28], [0, 21, -30], 66], zij: [[HX + 14, 9.6, 14], [-16, 13, -34], 82], dak: [[12, 25, 40], [-2, 13, -44], 78] } } });
-  const M = 40; q.vast = band(t => { const [x, z] = ov(t), h = hg(t + .5 / M); return [x, z, 37, 37 + h]; }, M, 5);
+  const M = 40; q.ring = band(t => { const [x, z] = ov(t), h = hg(t + .5 / M); return [x, z, 37, 37 + h]; }, M, 5);
   // Dubbelzijdig: de buitenkant heeft eigen panelen, voor de bovenste ring
-  q.vast.push(...q.vast.map(s => ({ ...s, c: [s.c[0] - Math.sin(s.ry) * .7, s.c[1], s.c[2] - Math.cos(s.ry) * .7], ry: s.ry + PI, uv: [s.uv[0], s.uv[1], .1, .9], lk: 0 })));
+  q.ring.push(...q.ring.map(s => ({ ...s, c: [s.c[0] - Math.sin(s.ry) * .7, s.c[1], s.c[2] - Math.cos(s.ry) * .7], ry: s.ry + PI, uv: [s.uv[0], s.uv[1], .1, .9], lk: 0 })));
   for (let i = 0; i < 26; i++) { const [x, z] = ov((i + .5) / 26); q.LAMP.push([x * 1.03, 35.2, z * 1.03]); } }
 
 // ---- Santiago Bernabeu, dak dicht
@@ -101,7 +101,7 @@ const band = (f, n, her) => { const o = []; for (let i = 0; i < n; i++) { const 
       camN: { balkon: 'Vierde ring', zij: 'Eerste ring', dak: 'Boven de vloer' },
       cams: { foh: [[2.4, 3.4, 15.4], [0, 11, -46], 68], pit: [[8, 1.82, -30], [-.5, 8, -50], 86], midden: [[-10, 1.86, 2], [2, 15, -46], 82], balkon: [[12, 43.5, HZ + 44], [0, 12, -24], 58], zij: [[HX + 12, 8.6, 12], [-16, 12, -34], 82], dak: [[12, 25, 40], [-2, 10, -44], 78] } } });
   function ring(t) { const u = t * 8, [x, z] = AL.ZALEN.bernabeu ? AL.ZALEN.bernabeu.om(8, Math.min(7.99999, u)) : [0, 0], k = Math.max(0, Math.min(1, (Math.abs(z) - HZ - 2) / 5)); return [x, z, 45.4 - 4.5 * k, 51.9, -.14]; }
-  q.vast = band(ring, 56, 7).filter(s => s.w > .1);
+  q.ring = band(ring, 56, 7).filter(s => s.w > .1);
   for (let i = 0; i < 28; i++) { const [x, z] = q.om(10, (i + .5) / 28 * 8); q.LAMP.push([x, 43, z]); } }
 const zet = AL.zetZaal; AL.zetZaal = id => { const q = zet(id); if (q.LAMP && q === AL.ZALEN[id]) { AL.FLOODS.length = 0; for (const p of q.LAMP) AL.FLOODS.push(p.slice()); const l0 = q.z0 - 1, l1 = q.z1 + q.rand + 1; AL.U.uMs.value.set(q.muurX * 2 + 1, l1 - l0, .5, .5 - (l0 + l1) / 2 / (l1 - l0)); } return q; };
 for (const id of ['sofi', 'bernabeu']) if (!AL.ZAALOK.includes(id)) AL.ZAALOK.push(id);

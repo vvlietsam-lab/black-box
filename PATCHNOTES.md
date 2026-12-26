@@ -1,5 +1,8 @@
 # Patch notes
 
+## 0.17.1 (26 december 2026, 17:07)
+- Opgelost: beide zalen van Verknipt openden niet meer sinds 0.17
+
 ## 0.17 (26 december 2026, 16:49)
 - SoFi Stadium: foliedak met daglicht, ovaal scherm rondom en lampjes in het dak
 - Santiago Bernabéu met het dak dicht: vier ringen en een scherm dat helemaal rondloopt
