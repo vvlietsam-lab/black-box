@@ -1,5 +1,14 @@
 # Patch notes
 
+## 0.16 (26 december 2026, 16:14)
+- Graphics: de zes technieken uit je video plus honderd andere. Alle 106 staan in het nieuwe tabblad Graphics, 39 zijn nieuw of vernieuwd
+- Oud en nieuw vergelijken met een schuif, bij Instellingen
+- Bundels en rook spiegelen nu mee in de vloer, en ruwe vloeren spiegelen waziger
+- Hoekschaduw en contactschaduw door de hele zaal
+- Metaal, beton en steen reageren echter op licht, met fijn relief van dichtbij
+- Zeven kleurstijlen: Neutraal, Film, Koud staal, Teal en oranje, Nachtclub, Zilver en Zwart-wit
+- Scherptediepte voor plaatjes en video
+
 ## 0.15 (24 december 2026, 13:54)
 - Nieuwe zaal: De Melkfabriek in Arnhem (Flessenloods), met Nacht Wacht overdag en 's avonds
 - De zon staat waar hij op 19 augustus echt staat en valt door de dakstroken, ontbrekende platen, ramen en open roldeuren, met vlekken op vloer, muren en publiek
