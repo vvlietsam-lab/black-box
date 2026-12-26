@@ -5,7 +5,7 @@
 - Water met echte golven in plaats van een vlakke plaat
 - Bakstenen muren hebben van dichtbij diepte, en de uitgerekte stenen in de Gashouder zijn weg
 - Publiek op de vloer staat natuurlijk verdeeld, geen rijen meer
-- Gebouwen rond Verknipt hebben ramen, laaddeuren en daken; de witte streep aan de horizon is verdwenen
+- Gebouwen rond Verknipt hebben ramen, laaddeuren en daken; de witte streep aan de horizon is zachter
 
 ## 0.18 (26 december 2026, 18:22)
 - Zaallicht: het kenmerk van elke zaal doet mee in de show, van de schermring in het Bernabéu en de kolommen in Elementenstraat tot de graantrechters, kraanbanen, tentbogen en dakspanten
