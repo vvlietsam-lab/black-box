@@ -1,5 +1,14 @@
 # Patch notes
 
+## 0.22 (29 december 2026, 00:30)
+- Soepeler: het publiek kost ongeveer 60% minder rekenwerk en bomen buiten 65 tot 98% minder, zonder dat je het ziet.
+- Wat buiten beeld valt wordt niet meer getekend. Dat geldt nu ook voor de zaal en voor bomen achter je.
+- Licht in de mist valt nu ook op het publiek. Bij rood licht staan mensen echt in rood licht, in plaats van dat ze zwart blijven.
+- Haar krijgt een echte lichtstreep.
+- Zakt de scherpte omdat je videokaart het niet bijhoudt, dan blijven randen strak in plaats van wazig. De game meet nu ook de videokaart zelf en kiest beter wat er omlaag moet.
+- Nieuw bij Instellingen: Meet deze pc. Na tien seconden krijg je een regel met cijfers die je kunt kopiëren.
+- Negen nieuwe termen op de pagina Graphics.
+
 ## 0.21 (28 december 2026, 23:36)
 - La Cubierta in Leganés bij Madrid staat erin: de overdekte stierenvechtersarena, met rode schutting, steile tribunes rondom en een stalen koepel. Dak en gebouw komen van de Spaanse luchtfoto, de vloermaat van de zaal zelf. Tribunerijen zijn geschat.
 - Nieuwe show Blackworks 2024: een LED-wand van ongeveer 49 bij 12 meter, op de maat die de organisatie opgaf.
