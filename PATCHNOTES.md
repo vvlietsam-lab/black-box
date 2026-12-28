@@ -1,5 +1,10 @@
 # Patch notes
 
+## 0.21 (28 december 2026, 23:36)
+- La Cubierta in Leganés bij Madrid staat erin: de overdekte stierenvechtersarena, met rode schutting, steile tribunes rondom en een stalen koepel. Dak en gebouw komen van de Spaanse luchtfoto, de vloermaat van de zaal zelf. Tribunerijen zijn geschat.
+- Nieuwe show Blackworks 2024: een LED-wand van ongeveer 49 bij 12 meter, op de maat die de organisatie opgaf.
+- Nieuwe show Blackworks 2025: twee LED-vleugels die naar voren steken, met de dj laag in de nis ertussen.
+
 ## 0.20 (28 december 2026, 23:15)
 - Papaya op Zrće staat erin. Plek, richting en omtrek van podium, gebouwen en kust komen van de luchtfoto van het Kroatische kadaster. De hoogtes zijn geschat van foto's.
 - Om de club heen: Noa op het water achter het podium, Aquarius met de gouden koepel, het strand, de parkeerplaats en de bungeekraan.
