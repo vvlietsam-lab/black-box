@@ -1,5 +1,9 @@
 # Patch notes
 
+## 0.29 (29 december 2026, 02:46)
+- Fabrik in Madrid: de Main Room met dikke kolommen, balkons rondom en een LED-wand van 18 meter. De maat van de hal komt van de luchtfoto.
+- Nieuw effect: ijskanonnen die uit het plafond naar beneden op de vloer blazen.
+
 ## 0.28 (29 december 2026, 02:35)
 - Awakenings Area V: het hoofdpodium van juli 2025 op de Beekse Bergen, met twintig schuine borden, houten randen vol lampjes en het water ernaast.
 - Plek, oever en bos komen van de luchtfoto, het podium is opgemeten in een foto van voren.
