@@ -1,5 +1,9 @@
 # Patch notes
 
+## 0.25 (29 december 2026, 01:36)
+- Cocoricò in Riccione staat erin. De glazen piramide is op de luchtfoto gemeten: 16,4 bij 16,4 meter. Hoogte en de zaal eromheen zijn geschat.
+- Nieuwe show La Piramide: elke lijn van de piramide is een LED-lijn, samen ruim 600 meter, met zes lasers, een getrapte LED-wand en een lichtkrant boven de dj.
+
 ## 0.24 (29 december 2026, 01:25)
 - Bootshaus in Keulen staat erin, de Mainfloor: stalen spanten, buizen vol lampen rond de dansvloer, de neonruit op de muur en vlammen die uit de spant boven je hoofd komen. Aantallen lampen komen van de leveranciers, de maten zijn geschat van foto's.
 - Twee shows: Unreal in Bootshaus, helemaal in het rood met vier extra dubbele subs, en een gewone clubnacht op de vaste lampen. Van het eigen podiumdecor van Unreal heb ik geen foto gevonden.
