@@ -1,5 +1,13 @@
 # Patch notes
 
+## 0.30 (29 december 2026, 03:50)
+- Gotec Karlsruhe: Main Floor en Boiler Floor als twee zalen, elk met drie looks. Nagebouwd van stills uit de sets op hun eigen kanaal
+- Hangar DS Bordeaux: met Geist Hard Edition van 18 september 2026, de avond waarop Xamuel draaide, plus Skullcore en Vice City
+- Awakenings Area V nu ook als 2022, 2023, 2024 en 2026
+- Zes nieuwe Awakenings-plekken: Area A en D in het bos, de glazen hal van Area B, het rode net van Area C en de hallen Area X en Y. Area U 2024 zit als show in de hal van Area Y
+- Berken hebben nu echte bast
+- Eerste versie: aan deze zalen wordt nog doorgebouwd. Wat geschat is, staat bij de zaal
+
 ## 0.29 (29 december 2026, 02:46)
 - Fabrik in Madrid: de Main Room met dikke kolommen, balkons rondom en een LED-wand van 18 meter. De maat van de hal komt van de luchtfoto.
 - Nieuw effect: ijskanonnen die uit het plafond naar beneden op de vloer blazen.

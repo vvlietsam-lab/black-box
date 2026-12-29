@@ -1,0 +1,65 @@
+// Awakenings Festival 2026, Area A: de bosstage op de Beekse Bergen (Hilvarenbeek). Laadt na zaal-hilvarenbeek.js en voor buiten-*.
+// Opgemeten in een foto van voren. Schaal: een luidsprekerkast van 1,34 m is 51 beeldpunten breed, dus 38 beeldpunten per meter bij het podium.
+{
+const T = THREE, C = AL.COL, S2 = [-1, 1], PI = Math.PI, kl = h => { const c = new T.Color(h); return [c.r, c.g, c.b]; }, { veelhoek } = AL.PAPAYA;
+const BLAD = 42, AARDE = 44, ZT = -14.4, RT = 1.62, Y0 = 3.7, Y1 = 14.2, VAK = .84; // toren: midden, straal van de zeshoek, onderkant, bovenkant, hoogte per vak
+const hoek = i => { const a = i / 6 * PI * 2; return [Math.sin(a), Math.cos(a)]; }, P6 = (i, r, y) => { const [s, c] = hoek(i); return [s * r, y, ZT + c * r]; };
+const PAX = [[-3.95, 8.1, -12.9], [3.95, 8.1, -12.9]];
+// Bomen in het publiek: x, z, kroonstraal, hoogte, en hoeveel kale stam eronder zit. De eerste vier staan zo op de foto, de twee daarna hangen er net als daar overheen, de rest is op bosafstand gestrooid met het middenpad naar de toren vrij
+const TR = [[-5, -5.4, 2.7, 11.5, 4.6], [5.1, -4.8, 2.6, 12, 5], [7.4, -7.4, 2.8, 12, 4.4], [-8.4, -8.6, 2.8, 11.5, 4.2], [-4.1, -1.9, 2.7, 11, 6], [4, -1.2, 2.6, 11, 6.4]];
+{ const r = AL.rng(26), pad = z => 3.5 + Math.max(0, z + 6) * .05; for (let i = 0; i < 4000 && TR.length < 46; i++) { const x = -17 + r() * 34, z = -10 + r() * 36; if (Math.abs(x) < pad(z) || (Math.abs(x) < 5.6 && Math.abs(z - 11) < 4) || TR.some(q => Math.hypot(q[0] - x, q[1] - z) < 4.7)) continue; { const v = Math.abs(x) > 11 && r() < .5; TR.push([x, z, v ? 3 + r() * .6 : 2.5 + r() * .5, v ? 14 + r() * 3 : 11 + r() * 2.5, v ? 0 : 3.6 + r() * 1.8]); }; } }
+const PAAL = [[10.4, -9.2], [16.8, -2], [16.8, 7], [16.8, 16]];
+AL.AWKA = { PAAL, ZT, RT, Y0, Y1, VAK, P6, PAX, TR }; AL.AKOE.awka = { m: 'buiten', vol: .45, leeg: .6 };
+// De festivals waren in juli: elke zaal mag een eigen dag voor de zonnestand hebben
+if (!AL.zaalDag) { AL.zaalDag = '2026-08-26'; const zet = AL.zetZaal; AL.zetZaal = id => { const q = zet(id), B = AL.Buiten; if (B && B.dag) { const d = q.dag || AL.zaalDag; if (B.dag !== d) { B.dag = d; B._klok = null; } } return q; }; }
+AL.ZALEN.awka = {
+  n: 'Awakenings, Area A', stad: 'Hilvarenbeek', cap: 4000, buiten: 1, cr: 1.5, stil: 1, uit: 0, dag: '2026-07-11',
+  st: 'Toren, luidsprekers en de voorste bomen zijn opgemeten in een foto van juli 2026. De plek van de andere bomen, de kijkrichting, de capaciteit en de aantallen lampen zijn geschat.',
+  d: 'De bosstage van Awakenings: een zeshoekige toren van staal en spiegelglas tussen de bomen, met de dj eronder en het publiek tussen de stammen.',
+  x: 17.5, z0: -19, z1: 26, trim: 14, nok: 60, kabel: 9, fx: .8, fy: .8, fz: .8, z00: -18, fl: [7, 8, 12, -10], groot: 26, ver: 1700, schaduwR: 44, boomR: 30, noord: 246, grond: [.2, .16, .1], horizon: { bomen: 1, molens: 0, gebouwen: 0, richting: 0 }, kleding: 1, nevel: .002, gebied: [0, 4, 42, 42], drone: 48, blad: [.95, 1, .7, 1.25], regie: [0, 11], start: [0, 0], boil: 'geen', camVast: 'regiepost balkon foh', ledMax: 330, gloed: [[0, 8, ZT, .7, .35, 1, 1.2]],
+  kan: { foh: 1, laser: 1, co2: 1, vuur: 0, scherm: 1, pa: 'array', rig: 'productie', boothw: 4 }, vast: { type: 'kop', x: 0, z: -13.7, w: 10.6, d: 5, h: 1.25, boiler: 'geen' }, kol: TR.map(q => [q[0], q[1], .34]),
+  in: (x, z, m = .5) => Math.abs(x) < 17.5 - m && z > -10 + m && z < 26 - m, vrij: (x, z) => z < -9.4 || (Math.abs(x) < 3.6 && Math.abs(z - 11) < 2.8),
+  loop(p, lopen) { if (!lopen) { p.x = Math.max(-120, Math.min(120, p.x)); p.z = Math.max(-120, Math.min(120, p.z)); p.y = Math.max(.6, Math.min(90, p.y)); return; } p.x = Math.max(-17, Math.min(17, p.x)); p.z = Math.max(-9, Math.min(25.4, p.z)); },
+  camN: { balkon: 'Achter in het bos', zij: 'Tussen de stammen', dak: 'Drone', regiepost: 'Onder het bladerdak' },
+  cams: { foh: [[.4, 3, 6.8], [0, 6.7, ZT], 60], pit: [[1.9, 1.85, -7.6], [-.4, 5.8, ZT], 92], midden: [[-.7, 1.9, 1.8], [.2, 6.4, ZT], 74], balkon: [[1.2, 3.4, 25], [0, 6.2, ZT], 50], dj: [[1.1, 3, -14.4], [-1.4, 3.4, 8], 84], booth: [[1.8, 2.9, -14], [-.2, 2.2, -11.6], 64], regiepost: [[-1.3, 1.9, 5], [.6, 11, -9], 84], zij: [[13.2, 2.6, -2.2], [-2, 5.2, ZT], 74], dak: [[-24, 34, 34], [0, 5, -8], 56] },
+  lampen: [...TR.filter((_, i) => i % 5 === 1).map(q => [q[0] + (q[0] > 0 ? -1 : 1), 5.4, q[1] + .6, .62, .45, 1, 9, 9]), [-19.5, 3, 12, 1, .66, .34, 6, 11], [-19.5, 3, 19, 1, .66, .34, 6, 11]],
+  mens(L, r) { const zet = (x, z, f) => L.push([x, 0, z, f === undefined ? Math.atan2(-x, ZT - z) + (r() - .5) * .7 : f, r()]); for (let i = 0; i < 90; i++) { const s = r() < .5 ? -1 : 1; zet(s * (17.6 + r() * 5), -6 + r() * 34); } for (let i = 0; i < 80; i++) zet(-16 + r() * 32, 26 + r() * 9, r() * 6.3); for (let i = 0; i < 9; i++) { const s = i % 2 ? 1 : -1; L.push([s * (2.6 + r() * 2.2), 1.25, -14.6 + r() * 2, (r() - .5) * .8, r()]); } },
+  pa(g) { for (const [x, h, z] of PAX) { AL.lijnarray(g, x, h - .5, z, -Math.sign(x) * .05, 10, h + .35); } for (let i = 0; i < 8; i++) { const x = (i - 3.5) * 1.36; for (const y of [.5]) AL.kastje(g, x, y, -10.6, 1.3, .96, .95); } for (const s of S2) { AL.kastje(g, s * 3, 2.1, -11.7, .75, 1.3, .7, new T.Matrix4().makeRotationY(s * .12)); AL.kastje(g, s * 1.75, 1.75, -12, .7, .95, .6); } },
+  geo(g) { const zw = [.02, .02, .022], staal = kl('#8d9095'), alu = kl('#b4b7ba'), donker = kl('#1d1c1f'), sp = AL.P12.spant, KA = i => ({ a: hoek(i), b: hoek(i + 1) });
+    // Bosgrond met een plattere, kale plek waar iedereen staat
+    { const s = new T.Shape([[-1600, -1600], [1600, -1600], [1600, 1600], [-1600, 1600]].map(p => new T.Vector2(...p))), rond = R => [...Array(36)].map((_, i) => [Math.sin(i / 36 * PI * 2) * R, Math.cos(i / 36 * PI * 2) * R]); s.holes.push(new T.Path(rond(34).map(p => new T.Vector2(p[0], -p[1])))); const q = new T.ShapeGeometry(s); q.rotateX(-PI / 2); g.add(q, kl('#4c5a34'), 17); veelhoek(g, rond(34), 0, kl('#5b4632'), BLAD); }
+    // Podium: houten rand, dek zit in het vaste podium. Portaal van truss waar de toren op rust
+    for (const s of S2) for (const z of [-11.7, -16.9]) sp(g, [s * 2.2, 0, z], [s * 2.2, Y0 - .1, z], .3, C.steel, .026, .8);
+    for (const z of [-11.7, -16.9]) sp(g, [-5.6, Y0 - .1, z], [5.6, Y0 - .1, z], .32, C.steel, .026, .9); for (const x of [-5.6, -2.2, 2.2, 5.6]) sp(g, [x, Y0 - .1, -11.7], [x, Y0 - .1, -16.9], .32, C.steel, .026, .9); for (const s of S2) for (const z of [-11.7, -16.9]) sp(g, [s * 5.6, 0, z], [s * 5.6, Y0 - .1, z], .32, C.steel, .026, .9);
+    g.box(0, Y0 + .1, ZT, 4.6, .08, 5, zw); g.quad([-5.5, 1.2, -16.7], [5.5, 1.2, -16.7], [5.5, 2.3, -16.7], [-5.5, 2.3, -16.7], [.02, .02, .022], 9); g.rail([-5.2, 1.25, -16.3], [5.2, 1.25, -16.3], 1.05, C.alu, 1.3);
+    // Toren: zes zwarte stijlen, elke .84 m een ring van buis, kruisen erin, ruiten van spiegelend glas
+    const n = Math.round((Y1 - Y0) / VAK); for (let i = 0; i < 6; i++) { const m = new T.Matrix4().makeRotationY(i / 6 * PI * 2), p = P6(i, RT, (Y0 + Y1) / 2); g.box(...p, .25, Y1 - Y0, .2, donker, 0, m); g.box(...P6(i, RT + .13, (Y0 + Y1) / 2), .05, Y1 - Y0, .05, alu, 0, m);
+      for (let j = 0; j <= n; j++) { const y = Y0 + .15 + j * (Y1 - Y0 - .3) / n, k = j % 2 ? .014 : .024; g.tube(P6(i, RT - .1, y), P6(i + 1, RT - .1, y), k, alu, 0, 5); if (j < n && j % 2 === 0) { const y2 = Y0 + .15 + (j + 2) * (Y1 - Y0 - .3) / n; if (y2 < Y1) { const M = [0, 1, 2].map(q => (P6(i, RT - .13, y)[q] + P6(i + 1, RT - .13, y)[q]) / 2); g.tube(P6(i, RT - .13, y2), M, .016, alu, 0, 4); g.tube(M, P6(i + 1, RT - .13, y2), .016, alu, 0, 4); } } }
+      { const A = P6(i, RT - .06, 0), B = P6(i + 1, RT - .06, 0), mid = A.map((v, q) => (v + B[q]) / 2); g.box(mid[0], (Y0 + Y1) / 2, mid[2], .05, Y1 - Y0, .05, donker, 0, m); }
+      // Ruiten: bovenin spiegelt de lucht, naar beneden wordt het donker glas en zie je de lampen erachter
+      for (let j = 0; j < n; j++) { const e = .02, y = Y0 + .15 + j * (Y1 - Y0 - .3) / n + e, h = (Y1 - Y0 - .3) / n - e * 2, f = j / n; if (f < .06 || j === n - 1) continue; const A = P6(i, RT - .04, y), B = P6(i + 1, RT - .04, y), D = P6(i, RT - .04, y + h), E = P6(i + 1, RT - .04, y + h); if (f > .5) g.quad(A, B, E, D, [.6, .64, .68], 25);
+        // Lampjes naast de stijlen, twee per vak
+        if (f < .72) for (const u of [.13, .87]) for (const v of [.3, .62]) { const c = A.map((q, t) => q + (B[t] - q) * u + (t === 1 ? h * v : 0)), w = .055; const d = [(B[0] - A[0]) / RT, 0, (B[2] - A[2]) / RT], o = [Math.sin((i + .5) / 6 * PI * 2) * .03, 0, Math.cos((i + .5) / 6 * PI * 2) * .03], V = (a, b) => [c[0] + d[0] * a * w + o[0], c[1] + b * w * .7, c[2] + d[2] * a * w + o[2]]; g.quad(V(-1, -1), V(1, -1), V(1, 1), V(-1, 1), [.9, .8, 1], 16.49); } }
+      // Dakrand
+      g.quad(P6(i, RT + .05, Y1 - .55), P6(i + 1, RT + .05, Y1 - .55), P6(i + 1, RT + .05, Y1), P6(i, RT + .05, Y1), kl('#5d564c'), 0); g.quad([0, Y1, ZT], P6(i, RT + .05, Y1), [0, Y1, ZT], P6(i + 1, RT + .05, Y1).map((v, q) => v + (q === 1 ? .001 : 0)), zw, 0); }
+    // Kern in de toren: donkere panelen die van binnen in de kleur van de show oplichten, met een spant in het hart
+    for (let i = 0; i < 6; i++) for (let j = 0; j < n; j++) { const f = (j + .5) / n, y = Y0 + .15 + j * (Y1 - Y0 - .3) / n, h = (Y1 - Y0 - .3) / n; if (f > .62) continue; const k = 16.4 + (.62 - f) * .085 * (.7 + .5 * AL.hash(i, j)); g.quad(P6(i, .78, y), P6(i + 1, .78, y), P6(i + 1, .78, y + h - .05), P6(i, .78, y + h - .05), [.1, .09, .12], k); }
+    sp(g, [0, Y0, ZT], [0, Y1, ZT], .5, C.steel, .03, VAK);
+    for (let i = 0; i < 6; i++) { const p = P6(i, RT - .02, Y1 + .06); g.box(...p, .42, .1, .42, zw); }
+    // Torens voor de luidsprekers met een arm erbovenop
+    for (const [x, h, z] of PAX) { sp(g, [x, 0, z - .75], [x, h + .5, z - .75], .52, C.steel, .034, .9); sp(g, [x, h + .5, z - 1], [x, h + .5, z + .5], .4, C.steel, .03, .7); g.box(x, .2, z - .75, 1.7, .4, 1.7, [.05, .05, .055]); for (const s of S2) g.tube([x + s * 1.3, 0, z - 2.2], [x, h * .6, z - .75], .03, staal, 0, 5); g.box(x, h + .74, z - .1, 1.3, .05, .05, staal); }
+    // Hek, hek langs de rand van het veld, bar links onder een luifel, paden met planken
+    g.rail([-9, 0, -9.7], [9, 0, -9.7], 1.1, C.alu, 1.1); for (const s of S2) { for (let i = 0; i < 9; i++) { const x = s * (9.6 + i * 1.7), z = -10.4 + i * .5; g.box(x, .95, z, 1.62, 1.9, .05, kl('#6b5137'), 33.5, new T.Matrix4().makeRotationY(-s * .28)); } }
+    { const x = -20.4, z = 15.5; g.box(x, 3, z, 3.6, .14, 12, kl('#c9c2b2'), 0); g.box(x + 1.2, .55, z, .6, 1.1, 11, kl('#4a3a2b'), 33.5); g.box(x + 1.2, 1.13, z, .8, .06, 11.4, kl('#9a7a50'), 33); g.box(x - 1.2, 1.3, z, .4, 2.2, 11, zw); g.box(x - .98, 2.3, z, .05, .08, 10.4, [2, 1.4, .8], 6); for (let i = 0; i < 5; i++) for (const s of S2) g.box(x + s * 1.7, 1.5, z - 5.8 + i * 2.9, .1, 3, .1, kl('#6b5137'), 33); }
+    // Palen met lampen tussen de stammen
+    for (const s of S2) for (const [x, z] of PAAL) { g.tube([s * x, 0, z], [s * x, 2.62, z], .035, staal, 0, 6); g.box(s * x, 2.6, z, 1.1, .05, .05, staal); g.box(s * x, .04, z, .7, .08, .7, zw); }
+    // Gevallen takken en stronken aan de rand
+    { const r = AL.rng(9); for (let i = 0; i < 34; i++) { const s = r() < .5 ? -1 : 1, x = s * (18.6 + r() * 14), z = -16 + r() * 46, a = r() * PI, L = 1 + r() * 3; if (x < 0 && x > -23 && z > 8 && z < 23) continue; g.tube([x, .1, z], [x + Math.cos(a) * L, .12, z + Math.sin(a) * L], .06 + r() * .08, kl('#4b3b2a'), 33, 6); } }
+    // Bomen: eerst die in het publiek, dan het bos eromheen met ondergroei
+    if (AL.Buiten) { const B = AL.Buiten.boom, r = AL.rng(61), L = TR.map(q => [q[0], q[1]]); TR.forEach(([x, z, R, h, y]) => { if (B(x, z, R, h, 'loof') && y) { AL.Buiten._l[AL.Buiten._l.length - 1].y = y; const q = R * .062; const c = new T.CylinderGeometry(q * 1.42, q * 1.6, y + .2, 10, 1, true); c.translate(x, y / 2 + .1, z); g.add(c, kl('#4a4238'), 33); const v = new T.CylinderGeometry(q * 1.58, q * 2.3, .5, 10, 1, true); v.translate(x, .25, z); g.add(v, kl('#4a4238'), 33); } });
+      for (let i = 0; i < 16000 && L.length < 330; i++) { const a = r() * 6.283, d = 16 + Math.pow(r(), .8) * 64, x = Math.sin(a) * d, z = 4 - Math.cos(a) * d; if ((Math.abs(x) < 18 && z > -19 && z < 27) || (Math.abs(x) < 3 && z < -10 && z > -22) || (x < -17.5 && x > -23 && z > 8.6 && z < 22.4) || L.some(q => Math.hypot(q[0] - x, q[1] - z) < (d < 45 ? 4.4 : 5.6))) continue; L.push([x, z]); const h = 14 + r() * 6; B(x, z, 3.4 + r() * 1.4, h, r() < .24 ? 'pijn' : r() < .16 ? 'berk' : 'loof'); }
+      for (let i = 0; i < 190; i++) { const a = r() * 6.283, d = 24 + r() * 22, x = Math.sin(a) * d * .9, z = 4 - Math.cos(a) * d; if ((Math.abs(x) < 19.5 && z > -18.5 && z < 28) || (x < -17 && x > -24 && z > 7 && z < 24)) continue; B(x, z, 1.2 + r() * 1.4, 1.8 + r() * 2.6, r() < .75 ? 'struik' : 'els'); } }
+  }
+};
+if (!AL.ZAALOK.includes('awka')) { AL.ZAALOK.push('awka'); Object.defineProperty(AL.ZALEN.awka, 'uit', { get: () => !AL.ZAALOK.includes('awka') }); }
+}
