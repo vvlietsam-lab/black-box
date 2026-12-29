@@ -1,5 +1,12 @@
 # Patch notes
 
+## 0.23 (29 december 2026, 01:06)
+- Kalypso op Zrće staat erin: een zwart podium met glazen torens tussen de dennen, balkons van verlicht melkglas en de dj die over de baai uitkijkt. Plek, richting, kust en lagune komen van de Kroatische luchtfoto's. Hoogtes en capaciteit zijn geschat.
+- De balkons van Kalypso kleuren mee met de show.
+- Bundels en lasers in de open lucht lopen nu zacht uit in plaats van met een harde rand te stoppen. Dat geldt voor alle buitenlocaties.
+- Nieuwe boomsoort: de den van de Kroatische kust, met een kale stam en een brede kroon.
+- De bergen aan de overkant van Zrće lopen netjes af aan de horizon.
+
 ## 0.22 (29 december 2026, 00:30)
 - Soepeler: het publiek kost ongeveer 60% minder rekenwerk en bomen buiten 65 tot 98% minder, zonder dat je het ziet.
 - Wat buiten beeld valt wordt niet meer getekend. Dat geldt nu ook voor de zaal en voor bomen achter je.
