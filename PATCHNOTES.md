@@ -1,5 +1,11 @@
 # Patch notes
 
+## 0.27 (29 december 2026, 02:19)
+- UNVRS op Ibiza: de lichtschijf van 20 meter, balkons in een U en hoge ramen van LED achter de dj.
+- Drumsheds in Londen: Room X op ware grootte (96 bij 88 bij 8 meter) met de LED-wand van 48 meter en rijen kantelende trussen.
+- Nieuw lamptype: het lichtgordijn, een balk die een vlak van licht naar beneden gooit. Hij kantelt mee met de truss.
+- LED-wanden kunnen nu rustig gloeien als een zonsopkomst, onder de beelden door.
+
 ## 0.26 (29 december 2026, 01:54)
 - Twee podia van Monegros in de Spaanse woestijn: Unreal (2025) en OUTWORLD (2026).
 - Unreal is een ronde vesting van zeecontainers, met schermen, silo's, PA-torens en publiek op de daken. Op schaal gezet met de maat van een echte container.

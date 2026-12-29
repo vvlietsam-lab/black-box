@@ -1,0 +1,41 @@
+// Drumsheds, Room X (Londen): voormalig magazijn van de Ikea in Tottenham. Laadt na zalen.js.
+// 95,8 x 87,8 x 8 m en LED-wand van 48 x 4 m opgegeven door zaal en ontwerpers. Kolommen elke 16 m en trussen van 8 m op rijen van 10,7 m uit de foto's gerekend.
+{
+const T = THREE, C = AL.COL, S2 = [-1, 1], PI = Math.PI, kl = h => { const c = new T.Color(h); return [c.r, c.g, c.b]; };
+const X = 43.9, Z0 = -47.9, Z1 = 47.9, Y = 8, KX = [-40, -24, -8, 8, 24, 40], KZ = [-24.4, -8, 8.4, 24.8, 41.2], RIJ = [-26.6, -15.9, -5.2, 5.5, 16.2, 26.9], ZS = -38.4, DEK = [-37.9, -29.4, 1.5];
+AL.DRUM = { KX, KZ, RIJ, ZS }; AL.AKOE.drumsheds = { m: 'staal', vol: 1.5, leeg: 3.4 };
+const LAMP = []; for (let i = -4; i <= 4; i++) for (let j = -4; j <= 4; j++) LAMP.push([i * 9.4, Y - .55, j * 10.2]);
+AL.ZALEN.drumsheds = {
+  LAMP, n: 'Drumsheds', stad: 'Londen', cap: 10000,
+  st: 'De maat van Room X (95,8 x 87,8 x 8 meter) komt van de zaal, de LED-wand van 48 x 4 meter van de ontwerpers. Kolommen en trussen zijn uit foto\'s gerekend, aantallen lampen geschat.',
+  d: 'Een oud Ikea-magazijn in Noord-Londen: laag, enorm breed en vol kolommen, met een LED-wand van 48 meter en rijen trussen die kantelen en gordijnen van licht naar beneden gooien.',
+  x: X, z0: Z0, z1: Z1, muurX: X, trim: 7.2, nok: Y, dak: () => Y - .5, fx: 1.2, fy: .72, fz: 1.3, z00: -38, fl: [9, 10, 8, -26], cr: 1, zlk: [.95, 1, 1],
+  groot: 40, ver: 170, bundel: 60, demp: .017, doek: 60, nevel: .0052, kaats: .95, ledMax: 420, schermbasis: .7, drone: 7, regie: [0, 13.4], start: [0, -6], boil: 'geen',
+  kan: { foh: 1, laser: 1, co2: 1, vuur: 1, scherm: 1, pa: 'array', rig: 'productie', boothw: 7 }, vast: { type: 'kop', x: 0, z: -32.6, w: 14, d: 6, h: 1.5, boiler: 'geen', marge: 0 }, kol: KX.flatMap(x => KZ.map(z => [x, z, .6])),
+  camN: { balkon: 'Naast de dj, op het dek', zij: 'Zijkant van de hal', dak: 'Tussen de trussen' },
+  cams: { foh: [[1.6, 3.9, 17.2], [0, 4.5, -30], 74], pit: [[2.6, 1.84, -22.2], [-.8, 3.9, -36], 92], midden: [[-3.4, 1.86, -4], [.6, 4.2, -34], 86], balkon: [[-17.5, 3.4, -33.6], [4, 3.2, -8], 80], dj: [[1.6, 3.6, -34.6], [-1.6, 3.2, 4], 90], booth: [[2.2, 3.4, -34.2], [-.2, 2.5, -30.4], 66], zij: [[31, 2.9, 3], [-6, 4, -30], 80], dak: [[-6.4, 6.3, 25.4], [1.6, 3.9, -30], 74] },
+  in: (x, z, m = .5) => Math.abs(x) < 38 - m && z > DEK[1] + 1.9 + m && z < 40 - m, vrij: (x, z) => z < DEK[1] + 1.9 || KX.some(k => Math.abs(x - k) < .55 && KZ.some(q => Math.abs(z - q) < .55)),
+  loop(p, loopt) { const m = loopt ? .8 : .4; p.x = Math.max(-X + m, Math.min(X - m, p.x)); p.z = Math.max(ZS + m, Math.min(Z1 - m, p.z)); const v = p.z < DEK[1] && Math.abs(p.x) < 27 ? DEK[2] : 0; if (loopt) p.y = Math.max(p.y, v + 1.65); else p.y = Math.max(v + .5, Math.min(Y - .7, p.y)); },
+  mens(L, r) { for (const s of S2) for (let z = DEK[1] - .8; z > DEK[0] + 2.4; z -= .62) for (let x = 7.6; x < 26.4; x += .62) { if (r() > (z > DEK[1] - 1.6 ? .8 : .5)) continue; const q = s * (x + (r() - .5) * .3); L.push([q, DEK[2], z + (r() - .5) * .3, Math.atan2(-q * .3, 12) + (r() - .5) * .9, r()]); } for (const s of S2) for (let i = 0; i < 60; i++) L.push([s * (38.6 + r() * 1.5), 0, -20 + r() * 56, s * PI / 2 + (r() - .5), r()]); },
+  pa(g) { const hoog = (x, z, ry, n) => AL.lijnarray(g, x, 6.6, z, ry, n, Y - .5); for (const s of S2) { hoog(s * 9.2, -28.4, s * -.05, 9); hoog(s * 24.6, -28.4, s * -.18, 7); hoog(s * 9.6, -10.6, s * -.05, 8); hoog(s * 25, -10.6, s * -.1, 6); hoog(s * 9.6, 11, 0, 6); } for (let i = 0; i < 26; i++) { const x = (i - 12.5) * 1.42; AL.kastje(g, x, .5, DEK[1] + .75, 1.34, .98, .95); } },
+  geo(g) { const staal = kl('#5a6064'), plaat = kl('#79807f'), beton = kl('#7d7e7a'), wand = kl('#4b5255'), zwart = [.03, .03, .033], doek = [.028, .028, .032], buis = kl('#8a8f90');
+    g.quad([-X, 0, Z1], [X, 0, Z1], [X, 0, Z0], [-X, 0, Z0], beton, 2); for (let i = 1; i < 6; i++) g.box(-X + i * X / 3, .002, 0, .03, .006, Z1 - Z0, [.12, .12, .12]); for (let i = 1; i < 6; i++) g.box(0, .002, Z0 + i * (Z1 - Z0) / 6, X * 2, .006, .03, [.12, .12, .12]);
+    // Staaldak met golfplaat, spanten en gordingen
+    g.quad([-X, Y, Z0], [X, Y, Z0], [X, Y, Z1], [-X, Y, Z1], plaat, 12); for (const z of [Z0 + 7, ...KZ]) { for (const y of [Y - .12, Y - .92]) g.box(0, y, z, X * 2, .14, .18, staal); for (let x = -X; x < X - 1; x += 2) { g.tube([x, Y - .92, z], [x + 1, Y - .15, z], .035, staal, 0, 4); g.tube([x + 1, Y - .15, z], [x + 2, Y - .92, z], .035, staal, 0, 4); } }
+    for (const x of KX) { for (const y of [Y - .1, Y - .75]) g.box(x, y, 0, .12, .1, Z1 - Z0, staal); for (let z = Z0; z < Z1 - 2; z += 4) { g.tube([x, Y - .75, z], [x, Y - .1, z + 2], .025, staal, 0, 4); g.tube([x, Y - .1, z + 2], [x, Y - .75, z + 4], .025, staal, 0, 4); } } for (let x = -X + 2; x < X; x += 2.7) g.box(x, Y - .07, 0, .07, .13, Z1 - Z0, staal);
+    for (const x of [-32, -16, 0, 16, 32]) { g.tube([x, Y - 1.05, Z0], [x, Y - 1.05, Z1], .055, kl('#8d2f27'), 0, 8); } for (const x of [-29, 29]) g.tube([x, Y - .75, Z0], [x, Y - .75, Z1], .34, buis, 12, 16); for (const [x, , z] of LAMP) { g.box(x, Y - .5, z, 1.5, .07, .16, [.5, .5, .5]); g.box(x, Y - .54, z, 1.42, .02, .1, [2.4, 2.5, 2.6], 6); g.tube([x, Y - .46, z], [x, Y, z], .012, staal, 0, 3); }
+    // Kolommen met voetplaat, stootrand en een kabelgoot
+    for (const x of KX) for (const z of KZ) { g.box(x, Y / 2, z, .05, Y, .36, staal); for (const s of S2) g.box(x, Y / 2, z + s * .18, .34, Y, .03, staal); g.box(x, .03, z, .6, .06, .6, zwart); g.box(x, .75, z, .46, 1.5, .5, [.05, .05, .055]); g.box(x, 1.53, z, .48, .06, .52, [.42, .34, .04]); g.box(x + .22, 4.6, z, .06, 6, .1, zwart); }
+    // Wanden: cassettes, doek achter en opzij tot halve hoogte, uitgangen
+    for (const s of S2) { g.quad([s * X, 0, Z0], [s * X, 0, Z1], [s * X, Y, Z1], [s * X, Y, Z0], wand, 12); g.quad([s * (X - .3), 0, -30], [s * (X - .3), 0, 40], [s * (X - .3), 5.2, 40], [s * (X - .3), 5.2, -30], doek, 9); for (const z of [-14, 10, 34]) { g.quad([s * (X - .34), 0, z - 1.1], [s * (X - .34), 0, z + 1.1], [s * (X - .34), 2.4, z + 1.1], [s * (X - .34), 2.4, z - 1.1], [.06, .06, .065], 12); g.box(s * (X - .4), 2.75, z, .06, .26, .7, [.05, .8, .28], 3); } } g.quad([-X, 0, Z1], [X, 0, Z1], [X, Y, Z1], [-X, Y, Z1], wand, 12); g.quad([-X, 0, Z0], [X, 0, Z0], [X, Y, Z0], [-X, Y, Z0], wand, 12); g.quad([-X, 0, 42.6], [X, 0, 42.6], [X, 5.6, 42.6], [-X, 5.6, 42.6], doek, 9);
+    for (const s of S2) g.quad([s * 25.4, 0, ZS], [s * X, 0, ZS], [s * X, Y - 1, ZS], [s * 25.4, Y - 1, ZS], doek, 9); g.quad([-25.4, 0, ZS - .5], [25.4, 0, ZS - .5], [25.4, Y - 1, ZS - .5], [-25.4, Y - 1, ZS - .5], doek, 9);
+    // Bars langs beide kanten
+    for (const s of S2) for (const z of [-2, 24]) { g.box(s * 41.2, .56, z, .6, 1.12, 13, [.05, .05, .055], 12); g.box(s * 41.1, 1.14, z, .85, .06, 13.2, [.16, .13, .1], 33); g.box(s * 40.78, 1.06, z, .02, .05, 13, [.3, 1.1, 1.3], 3); for (let i = 0; i < 6; i++) { const q = z - 5.4 + i * 2.15; g.box(s * 43.2, 1.02, q, .6, 2, 1.1, C.black); g.box(s * 42.88, 1.1, q, .02, 1.6, .94, [.72, .85, 1], 6.9); } g.box(s * 43.3, 2.7, z, .1, .7, 12, [.35, 1, 1.1], 6.4); }
+    // Dek voor de LED-wand, met hek, treden en de frames van de wand
+    { const w = 26.6, [a, b, h] = DEK; g.quad([-w, h, b], [w, h, b], [w, h, a], [-w, h, a], [.05, .05, .055], 43); g.quad([-w, 0, b], [w, 0, b], [w, h, b], [-w, h, b], zwart, 9); for (const s of S2) { g.quad([s * w, 0, a], [s * w, 0, b], [s * w, h, b], [s * w, h, a], zwart, 9); g.rail([s * 7.4, h, b - .1], [s * w, h, b - .1], 1.05, C.alu, 1.8); g.rail([s * w, h, a + .2], [s * w, h, b - .1], 1.05, C.alu, 1.8); for (let i = 0; i < 6; i++) g.box(s * (w + .2 + i * .3), (h - i * .25) / 2, a + 1.4, .3, h - i * .25, 1.4, [.07, .07, .075], 43); } g.box(0, 4.3, ZS - .16, 48.3, 4.3, .2, zwart); for (let i = -12; i <= 12; i++) g.tube([i * 2, 6.4, ZS - .3], [i * 2, Y - .5, ZS - .3], .012, staal, 0, 3); g.rail([-26, 0, b + 1.85], [26, 0, b + 1.85], 1.1, C.alu, 1.1); }
+    // Bekabeling en motoren boven de rijen
+    for (const z of RIJ) for (const s of S2) g.box(s * 4.2, Y - 1.02, z + .3, 8, .05, .12, zwart);
+  }
+};
+if (!AL.ZAALOK.includes('drumsheds')) { AL.ZAALOK.push('drumsheds'); Object.defineProperty(AL.ZALEN.drumsheds, 'uit', { get: () => !AL.ZAALOK.includes('drumsheds') }); }
+}
