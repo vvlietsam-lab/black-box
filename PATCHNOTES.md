@@ -1,5 +1,10 @@
 # Patch notes
 
+## 0.24 (29 december 2026, 01:25)
+- Bootshaus in Keulen staat erin, de Mainfloor: stalen spanten, buizen vol lampen rond de dansvloer, de neonruit op de muur en vlammen die uit de spant boven je hoofd komen. Aantallen lampen komen van de leveranciers, de maten zijn geschat van foto's.
+- Twee shows: Unreal in Bootshaus, helemaal in het rood met vier extra dubbele subs, en een gewone clubnacht op de vaste lampen. Van het eigen podiumdecor van Unreal heb ik geen foto gevonden.
+- Opgelost: de lichttafel zette bij nagebouwde shows ongemerkt extra vlammenwerpers, CO2 en vloerlampen neer die er in het echt niet staan. Je speelt nu met wat er echt hangt.
+
 ## 0.23 (29 december 2026, 01:06)
 - Kalypso op Zrće staat erin: een zwart podium met glazen torens tussen de dennen, balkons van verlicht melkglas en de dj die over de baai uitkijkt. Plek, richting, kust en lagune komen van de Kroatische luchtfoto's. Hoogtes en capaciteit zijn geschat.
 - De balkons van Kalypso kleuren mee met de show.
