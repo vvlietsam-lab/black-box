@@ -5,10 +5,10 @@ const T = THREE, NL = AL.NL = 12;
 const U = AL.U = {
   uLp: { value: Array.from({ length: NL }, () => new T.Vector4(0, 8, 0, 20)) }, uLc: { value: Array.from({ length: NL }, () => new T.Vector3()) },
   uAmb: { value: new T.Vector3(.004, .005, .006) }, uHaze: { value: .02 }, uT: { value: 0 }, uBeat: { value: 0 }, uHouse: { value: 0 },
-  uNoise: { value: null }, uMap: { value: null }, uMapGain: { value: 1 }, uDepth: { value: null }, uRes: { value: new T.Vector2(1, 1) }, uNF: { value: new T.Vector2(.1, 180) }, uPx: { value: .001 }, uRig: { value: 0 }, uTrust: { value: 1 }, uMs: { value: new T.Vector4(44, 62, .5, .5) }, uFg: { value: new T.Vector4(6.5, 7.8, 12, -7.8) }, uZl: { value: new T.Vector4(21.5, 1, 11.4, 0) }, uZon: { value: new T.Vector3() }, uZonD: { value: new T.Vector3(0, 1, 0) }, uHem: { value: new T.Vector3() }, uTrib: { value: new T.Vector3() }, uKop: { value: 1 }, uVer: { value: new T.Vector2(.028, 48) }, uTent: { value: new T.Vector4(0, 0, 1, 0) }, uHk: { value: new T.Vector3(1, .95, .86) }, uWipe: { value: -1 }
+  uNoise: { value: null }, uMap: { value: null }, uMapGain: { value: 1 }, uDepth: { value: null }, uRes: { value: new T.Vector2(1, 1) }, uNF: { value: new T.Vector2(.1, 180) }, uPx: { value: .001 }, uRig: { value: 0 }, uTrust: { value: 1 }, uMs: { value: new T.Vector4(44, 62, .5, .5) }, uFg: { value: new T.Vector4(6.5, 7.8, 12, -7.8) }, uZl: { value: new T.Vector4(21.5, 1, 11.4, 0) }, uZon: { value: new T.Vector3() }, uZonD: { value: new T.Vector3(0, 1, 0) }, uHem: { value: new T.Vector3() }, uTrib: { value: new T.Vector3() }, uStr: { value: new T.Vector3() }, uKop: { value: 1 }, uVer: { value: new T.Vector2(.028, 48) }, uTent: { value: new T.Vector4(0, 0, 1, 0) }, uHk: { value: new T.Vector3(1, .95, .86) }, uWipe: { value: -1 }
 };
 AL.shared = (...k) => { const o = {}; for (const n of k) o[n] = U[n]; return o; };
-const base = ['uHk', 'uTent', 'uMs', 'uFg', 'uZl', 'uZon', 'uZonD', 'uHem', 'uTrib', 'uLp', 'uLc', 'uAmb', 'uHaze', 'uT', 'uBeat', 'uNoise', 'uMap', 'uMapGain', 'uHouse', 'uRig'];
+const base = ['uHk', 'uTent', 'uMs', 'uFg', 'uZl', 'uZon', 'uZonD', 'uHem', 'uTrib', 'uStr', 'uLp', 'uLc', 'uAmb', 'uHaze', 'uT', 'uBeat', 'uNoise', 'uMap', 'uMapGain', 'uHouse', 'uRig'];
 
 AL.LIGHT = `
 #define NL ${NL}
@@ -27,7 +27,7 @@ AL.HASH = `float h21(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33
 // Zaal, podium en booth: één materiaal met procedurele oppervlakken
 AL.matSurface = () => new T.ShaderMaterial({ uniforms: { ...AL.shared(...base, 'uWipe'), uRefl: { value: null }, uReflB: { value: null }, uReflOn: { value: 0 }, uReflM: { value: new T.Matrix4() } }, side: T.DoubleSide,
   vertexShader: `attribute vec3 color; attribute float aT; varying vec3 vP,vN,vC; varying float vT; varying vec4 vR; uniform mat4 uReflM; void main(){ vP=position; vN=normal; vC=color; vT=aT; vR=uReflM*vec4(position,1.); gl_Position=projectionMatrix*viewMatrix*vec4(position,1.); }`,
-  fragmentShader: `precision highp sampler3D; uniform sampler3D uNoise; uniform sampler2D uRefl,uReflB; uniform float uReflOn,uWipe; varying vec3 vP,vN,vC; varying float vT; varying vec4 vR; ${AL.HASH} ${AL.LIGHT}
+  fragmentShader: `precision highp sampler3D; uniform sampler3D uNoise; uniform sampler2D uRefl,uReflB; uniform vec3 uStr; uniform float uReflOn,uWipe; varying vec3 vP,vN,vC; varying float vT; varying vec4 vR; ${AL.HASH} ${AL.LIGHT}
 
 // Baksteen met echte diepte (parallax occlusion): de kijkstraal loopt een stukje de muur in tot hij steen raakt. Alleen dichtbij
 float bakH(vec2 q){ vec2 m=vec2(q.x/.22,q.y/.065); m.x+=.5*mod(floor(m.y),2.); vec2 f=fract(m); float e=min(min(f.x,1.-f.x)*.22,min(f.y,1.-f.y)*.065); return smoothstep(.0015,.0085,e)*(.78+.22*h21(floor(m)+3.)); }
@@ -80,6 +80,7 @@ else if(vT>22.5&&vT<24.5){ // Gashouder: maten langs de cirkel. De stijlen staan
       else if(vT<13.5){ alb*=(.6+.7*a)*(.8+.4*b); alb=mix(alb,vec3(.2,.075,.03)*(.6+.8*c),.55*smoothstep(.5,.75,b)); float s=abs(fract(q.x/1.1)-.5); alb*=1.-.35*smoothstep(.47,.5,s); gloss=.22; }
       else if(vT<14.5){ vec2 f=fract(q/vec2(1.2,.6)); float e=min(min(f.x,1.-f.x)*1.2,min(f.y,1.-f.y)*.6); alb*=(.85+.3*c)*(.4+.6*smoothstep(.0,.02,e)); }
       else if(vT<15.5){ vec2 g2=vec2(1.05,1.35),f=fract(q/g2); float e=min(min(f.x,1.-f.x)*g2.x,min(f.y,1.-f.y)*g2.y), fr=smoothstep(.03,.05,e), r1=h21(floor(q/g2)); alb=mix(vec3(.05,.052,.055),vec3(.02,.026,.03),fr); em=fr*vec3(.012,.018,.03)*(.5+.9*r1)*(1.+.6*uHouse); gloss=.9; f0=.08; n=normalize(n+(vec3(r1,h21(floor(q/g2)+3.),h21(floor(q/g2)+7.))-.5)*.05); }
+      else if(vT>16.395&&vT<16.499){ float s=(vT-16.4)*11.; em=uStr*s*s*1.7*(uZl.w>.5?1.-.9*smoothstep(.0,.6,uZon.y):1.); }
       else if(vT>16.2&&vT<16.5){ float w=dot(vP.xz,normalize(vec2(-n.z,n.x)+1e-5)),k=texture(uNoise,vec3(w*.31,vP.y*.5,.2)).r,o=texture(uNoise,vec3(w*1.3,vP.y*1.6,.6)).g; vec3 kl=max(uTrib-min(uTrib.r,min(uTrib.g,uTrib.b))*.93,0.); float km=max(kl.r,max(kl.g,kl.b)); em=(mix(vec3(.1,.55,.7),kl/(km+1e-4),smoothstep(.07,.17,km))*(.45+.9*max(uTrib.r,max(uTrib.g,uTrib.b))))*(.3+1.1*k*k+.4*o)*(uZl.w>.5?1.-.75*smoothstep(.0,.6,uZon.y):1.)*smoothstep(.0,.05,abs(fract(w/1.55)-.5)*-1.+.5); alb=vec3(.05); gloss=.5; } // melkglas met licht erachter
       else if(vT<16.5){ em=(uTrib*(.7+.5*sin(q.x*.35+uBeat*1.57))+.004)*step(.1,fract(q.x*2.)); alb=vec3(.015); }
       else if(vT<17.5){ float t=texture(uNoise,vec3(vP.xz*2.3,.3)).r, u=texture(uNoise,vec3(vP.xz*.013,.8)).r; alb*=(.45+.7*a)*(.6+.8*t)*(.75+.5*u); alb=mix(alb,vec3(.16,.115,.07)*(.6+.7*c),smoothstep(.5,.72,b*.55+a*.35+.22*smoothstep(40.,0.,length(vP.xz-vec2(0.,-4.))))*.75); }

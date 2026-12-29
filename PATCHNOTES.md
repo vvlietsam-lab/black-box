@@ -1,5 +1,11 @@
 # Patch notes
 
+## 0.28 (29 december 2026, 02:35)
+- Awakenings Area V: het hoofdpodium van juli 2025 op de Beekse Bergen, met twintig schuine borden, houten randen vol lampjes en het water ernaast.
+- Plek, oever en bos komen van de luchtfoto, het podium is opgemeten in een foto van voren.
+- Twee avonden: de rode slotavond en de zonsondergang van vrijdag. Kijk ook eens vanaf het water.
+- Nieuw: strijklicht over decorborden, dat meekleurt met de show.
+
 ## 0.27 (29 december 2026, 02:19)
 - UNVRS op Ibiza: de lichtschijf van 20 meter, balkons in een U en hoge ramen van LED achter de dj.
 - Drumsheds in Londen: Room X op ware grootte (96 bij 88 bij 8 meter) met de LED-wand van 48 meter en rijen kantelende trussen.
