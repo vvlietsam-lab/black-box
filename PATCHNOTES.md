@@ -1,5 +1,11 @@
 # Patch notes
 
+## 0.26 (29 december 2026, 01:54)
+- Twee podia van Monegros in de Spaanse woestijn: Unreal (2025) en OUTWORLD (2026).
+- Unreal is een ronde vesting van zeecontainers, met schermen, silo's, PA-torens en publiek op de daken. Op schaal gezet met de maat van een echte container.
+- OUTWORLD heeft een toren van 28 meter met lichtringen, de dj midden in het publiek en tien torens die vuur spuwen.
+- Lensvlekken bij fel licht en vuur zijn veel zachter.
+
 ## 0.25 (29 december 2026, 01:36)
 - Cocoricò in Riccione staat erin. De glazen piramide is op de luchtfoto gemeten: 16,4 bij 16,4 meter. Hoogte en de zaal eromheen zijn geschat.
 - Nieuwe show La Piramide: elke lijn van de piramide is een LED-lijn, samen ruim 600 meter, met zes lasers, een getrapte LED-wand en een lichtkrant boven de dj.
